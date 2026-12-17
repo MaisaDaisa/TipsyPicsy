@@ -36,7 +36,8 @@ export function drawCrackOverlay(context, cracksImage, impactPoint, opacity = 0.
   if (!cracksImage || !impactPoint) return;
   context.save();
   context.globalAlpha = opacity;
-  context.translate(impactPoint.x - CANVAS_WIDTH / 2, impactPoint.y - CANVAS_HEIGHT / 2);
+  // The SVG crack branches from (600, 117), so align that origin with the impact point.
+  context.translate(impactPoint.x - CANVAS_WIDTH / 2, impactPoint.y - 170);
   context.drawImage(cracksImage, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   context.restore();
 }

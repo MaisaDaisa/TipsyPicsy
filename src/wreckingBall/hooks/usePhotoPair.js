@@ -1,6 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { drawCrackOverlay } from '../drawing.js';
 
+const BREAKDOWN_CAPTURE_TIME = 7;
+
 function capturePhoto(video, impactPoint, cracksImage) {
   if (!video || video.readyState < 2 || !video.videoWidth) return '';
   const canvas = document.createElement('canvas');
@@ -64,13 +66,13 @@ export function usePhotoPair(videoRef) {
   }, []);
 
   const captureAt = useCallback((seconds, impactPoint, cracksImage) => {
-    if (seconds >= 10.5 && !capturedRef.current.breakdown) {
+    if (seconds >= BREAKDOWN_CAPTURE_TIME && !capturedRef.current.breakdown) {
       capturedRef.current.breakdown = true;
       photosRef.current.breakdown = capturePhoto(videoRef.current, impactPoint, cracksImage);
     }
     if (seconds >= 16 && !capturedRef.current.coverup) {
       capturedRef.current.coverup = true;
-      photosRef.current.coverup = capturePhoto(videoRef.current, impactPoint, cracksImage);
+      photosRef.current.coverup = capturePhoto(videoRef.current);
       void composePair();
     }
   }, [composePair, videoRef]);
