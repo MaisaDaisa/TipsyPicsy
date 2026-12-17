@@ -9,15 +9,31 @@ export function drawBlowSequence(
     timeline,
     breathalyzerValue = 0,
 ) {
+    const timing = SEQUENCE_CONFIG.blow;
+    const elapsed = timeline.elapsed;
+    const resultStart = timing.cameraEntranceDuration + timing.resultDelay;
+    const filterStart = resultStart;
+    const filterEnd = filterStart + timing.filterDuration;
+    const cooldownEnd = filterEnd + timing.filterCooldownDuration;
+    let filterFade = 0;
+
+    if (elapsed >= filterStart && elapsed < filterEnd) {
+        filterFade = smooth((elapsed - filterStart) / timing.filterDuration);
+    } else if (elapsed >= filterEnd && elapsed < cooldownEnd) {
+        filterFade =
+            1 - smooth((elapsed - filterEnd) / timing.filterCooldownDuration);
+    }
+
     drawCameraFrame(
         context,
         video,
         breathalyzerValue,
-        timeline.totalElapsed ?? timeline.elapsed,
+        Math.max(0, elapsed - filterStart),
+        filterFade,
+        smooth(elapsed / timing.cameraEntranceDuration),
     );
-    const timing = SEQUENCE_CONFIG.blow;
-    const amount = smooth(timeline.progress / timing.ballTravelProgress);
-    if (timeline.progress < timing.ballTravelProgress) {
+    const amount = smooth(elapsed / timing.ballTravelDuration);
+    if (elapsed < timing.ballTravelDuration) {
         drawBall(
             context,
             assets,
@@ -27,7 +43,10 @@ export function drawBlowSequence(
             -70 * amount,
         );
     }
-    if (timeline.progress >= timing.cueStartProgress) {
+    if (
+        elapsed >= resultStart &&
+        elapsed < resultStart + timing.labelDuration
+    ) {
         const sensor = resolveBreathalyzerSensor(breathalyzerValue);
         if (sensor !== null) {
             drawAsset(context, assets, `sensor${sensor}`, 600, 650, 560, 0, -4);

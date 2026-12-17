@@ -2,6 +2,13 @@ const SWING_TURN_CUE_DURATION = 2;
 const SWING_MOTION_DURATION = 4;
 const SWING_LABEL_GAP_DURATION = 0.2;
 const SWING_CUE_DURATION = 0.8;
+const BLOW_CAMERA_ENTRANCE_DURATION = 1;
+const BLOW_RESULT_DELAY = 1;
+const BLOW_RESULT_LEAD_DURATION = 0.2;
+const BLOW_FILTER_DURATION = 5;
+const BLOW_LABEL_DURATION = BLOW_FILTER_DURATION - 0.5;
+const BLOW_FILTER_COOLDOWN_DURATION = 0.5;
+const BLOW_MY_TURN_DELAY = 1;
 
 export const SEQUENCE_CONFIG = {
     inactivity: {
@@ -45,9 +52,21 @@ export const SEQUENCE_CONFIG = {
         flakeFallDurationMs: 580,
     },
     blow: {
-        duration: 3.9,
-        ballTravelProgress: 0.52 / 3,
-        cueStartProgress: 0.45 / 3,
+        duration:
+            BLOW_CAMERA_ENTRANCE_DURATION +
+            BLOW_RESULT_DELAY +
+            BLOW_RESULT_LEAD_DURATION +
+            BLOW_FILTER_DURATION +
+            BLOW_FILTER_COOLDOWN_DURATION +
+            BLOW_MY_TURN_DELAY,
+        cameraEntranceDuration: BLOW_CAMERA_ENTRANCE_DURATION,
+        resultDelay: BLOW_RESULT_DELAY,
+        resultLeadDuration: BLOW_RESULT_LEAD_DURATION,
+        filterDuration: BLOW_FILTER_DURATION,
+        labelDuration: BLOW_LABEL_DURATION,
+        filterCooldownDuration: BLOW_FILTER_COOLDOWN_DURATION,
+        myTurnDelay: BLOW_MY_TURN_DELAY,
+        ballTravelDuration: 0.52,
     },
     swing: {
         duration: SWING_TURN_CUE_DURATION + SWING_MOTION_DURATION,

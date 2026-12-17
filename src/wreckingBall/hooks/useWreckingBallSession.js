@@ -16,6 +16,7 @@ export function useWreckingBallSession() {
     const [sessionComplete, setSessionComplete] = useState(false);
     const camera = useCamera();
     const assets = useMotionAssets();
+    const { waitUntilReady } = assets;
     const photos = usePhotoPair(camera.videoRef);
     const { startCamera, videoRef } = camera;
     const { captureAt, pairUrl, photoPreview, reset } = photos;
@@ -44,7 +45,8 @@ export function useWreckingBallSession() {
     });
 
     const startSequence = useCallback(async () => {
-        if (clockRef.current.active || !assets.ready) return false;
+        if (clockRef.current.active) return false;
+        await waitUntilReady();
         if (!(await startCamera())) return false;
         reset();
         targetRef.current = null;
@@ -57,7 +59,7 @@ export function useWreckingBallSession() {
             time: 0,
         };
         return true;
-    }, [assets.ready, reset, startCamera, targetRef]);
+    }, [reset, startCamera, targetRef, waitUntilReady]);
 
     const restartSession = useCallback(() => {
         reset();

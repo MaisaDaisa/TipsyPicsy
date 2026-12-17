@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MOTION_ASSETS } from '../../constants/index.js';
 
 function loadImage(source) {
@@ -12,24 +12,38 @@ function loadImage(source) {
 
 export function useMotionAssets() {
     const assetsRef = useRef({});
+    const readyPromiseRef = useRef(null);
+    const resolveReadyRef = useRef(null);
     const [ready, setReady] = useState(false);
+
+    if (!readyPromiseRef.current) {
+        readyPromiseRef.current = new Promise((resolve) => {
+            resolveReadyRef.current = resolve;
+        });
+    }
 
     useEffect(() => {
         let active = true;
         Promise.all(
             Object.entries(MOTION_ASSETS).map(async ([name, source]) => {
-                assetsRef.current[name] = await loadImage(source);
+                try {
+                    assetsRef.current[name] = await loadImage(source);
+                } catch {
+                    return null;
+                }
             }),
-        )
-            .then(() => {
-                if (active) setReady(true);
-            })
-            .catch(() => {});
+        ).then(() => {
+            if (!active) return;
+            setReady(true);
+            resolveReadyRef.current?.(true);
+        });
 
         return () => {
             active = false;
         };
     }, []);
 
-    return { assetsRef, ready };
+    const waitUntilReady = useCallback(() => readyPromiseRef.current, []);
+
+    return { assetsRef, ready, waitUntilReady };
 }

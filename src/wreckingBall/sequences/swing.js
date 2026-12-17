@@ -59,16 +59,12 @@ export function drawSwingSequence(
     const swingProgress = clamp(
         (timeline.elapsed - timing.turnCueDuration) / timing.motionDuration,
     );
-    const turnCueFade =
-        timing.turnCueDuration > 0
-            ? 1 - smooth(clamp(timeline.elapsed / timing.turnCueDuration))
-            : 0;
     drawCameraFrame(
         context,
         video,
         breathalyzerValue,
         timeline.totalElapsed ?? timeline.elapsed,
-        turnCueFade,
+        0,
     );
     const swingAt = (position) =>
         getSwingPosition(position, target, direction, timing);

@@ -63,6 +63,7 @@ export function drawCameraFrame(
     breathalyzerValue = 0,
     effectTime = 0,
     effectFade = 1,
+    cameraFade = 1,
 ) {
     if (!video || video.readyState < 2 || !video.videoWidth) {
         context.fillStyle = getPalette().panel;
@@ -70,7 +71,7 @@ export function drawCameraFrame(
         return;
     }
 
-    drawMirroredCameraExposure(context, video);
+    drawMirroredCameraExposure(context, video, 0, 0, cameraFade);
 
     const intensity =
         clamp(
