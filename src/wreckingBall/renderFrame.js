@@ -68,6 +68,6 @@ export function renderWreckingBallFrame({
             breathalyzerValue,
         );
     } else {
-        drawPhotoPairSequence(context, assets, timeline, photoPair);
+        drawPhotoPairSequence(context, photoPair);
     }
 }

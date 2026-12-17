@@ -52,7 +52,6 @@ export const MOTION_ASSETS = {
     countdown3: '/labels/3.svg',
     countdown2: '/labels/2.svg',
     countdown1: '/labels/1.svg',
-    print: '/labels/print.svg',
     pop: '/effects/pop.svg',
     shell0: '/effects/shell0.png',
     shell1: '/effects/shell1.png',

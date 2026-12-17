@@ -73,7 +73,7 @@ export function CanvasSessionStage({
 
     return (
         <section
-            className="relative aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
+            className={`relative aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))] ${stageIndex === CAMERA_STAGE.RESULT ? 'animate-photo-preview-enter motion-reduce:animate-none' : ''}`}
             aria-label={stageLabels[stageIndex]}
         >
             <canvas
