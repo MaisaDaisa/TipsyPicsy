@@ -9,7 +9,12 @@ export function drawBlowSequence(
     timeline,
     breathalyzerValue = 0,
 ) {
-    drawCameraFrame(context, video);
+    drawCameraFrame(
+        context,
+        video,
+        breathalyzerValue,
+        timeline.totalElapsed ?? timeline.elapsed,
+    );
     const timing = SEQUENCE_CONFIG.blow;
     const amount = smooth(timeline.progress / timing.ballTravelProgress);
     if (timeline.progress < timing.ballTravelProgress) {

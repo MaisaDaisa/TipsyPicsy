@@ -1,8 +1,20 @@
 import { SEQUENCE_CONFIG } from '../../constants/index.js';
 import { drawAsset, drawCameraFrame } from '../drawing.js';
 
-export function drawCountdownSequence(context, video, assets, timeline) {
-    drawCameraFrame(context, video);
+export function drawCountdownSequence(
+    context,
+    video,
+    assets,
+    timeline,
+    breathalyzerValue = 0,
+) {
+    drawCameraFrame(
+        context,
+        video,
+        breathalyzerValue,
+        timeline.totalElapsed ?? timeline.elapsed,
+        0,
+    );
     const timing = SEQUENCE_CONFIG.countdown;
     const countIndex = Math.min(
         timing.count - 1,

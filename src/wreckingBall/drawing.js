@@ -28,12 +28,14 @@ export function drawAsset(
     context.restore();
 }
 
-export function drawCameraFrame(context, video) {
-    if (!video || video.readyState < 2 || !video.videoWidth) {
-        context.fillStyle = getPalette().panel;
-        context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-        return;
-    }
+function drawMirroredCameraExposure(
+    context,
+    video,
+    offsetX = 0,
+    offsetY = 0,
+    opacity = 1,
+    blendMode = 'source-over',
+) {
     const scale = Math.max(
         CANVAS_WIDTH / video.videoWidth,
         CANVAS_HEIGHT / video.videoHeight,
@@ -41,7 +43,9 @@ export function drawCameraFrame(context, video) {
     const width = video.videoWidth * scale;
     const height = video.videoHeight * scale;
     context.save();
-    context.translate(CANVAS_WIDTH, 0);
+    context.globalAlpha = opacity;
+    context.globalCompositeOperation = blendMode;
+    context.translate(CANVAS_WIDTH + offsetX, offsetY);
     context.scale(-1, 1);
     context.drawImage(
         video,
@@ -51,6 +55,49 @@ export function drawCameraFrame(context, video) {
         height,
     );
     context.restore();
+}
+
+export function drawCameraFrame(
+    context,
+    video,
+    breathalyzerValue = 0,
+    effectTime = 0,
+    effectFade = 1,
+) {
+    if (!video || video.readyState < 2 || !video.videoWidth) {
+        context.fillStyle = getPalette().panel;
+        context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        return;
+    }
+
+    drawMirroredCameraExposure(context, video);
+
+    const intensity =
+        clamp(
+            Number.isFinite(breathalyzerValue) ? breathalyzerValue / 100 : 0,
+        ) * clamp(effectFade);
+    if (intensity === 0) return;
+
+    const swayPhase = effectTime * Math.PI * 2 * 0.8;
+    const horizontalSway = Math.sin(swayPhase) * 10 * intensity;
+    const verticalSway = Math.cos(swayPhase) * 3 * intensity;
+    const exposures = [
+        { distance: 26, verticalShift: 4, opacity: 0.34 },
+        { distance: 62, verticalShift: 11, opacity: 0.17 },
+    ];
+    for (const { distance, verticalShift, opacity } of exposures) {
+        for (const direction of [-1, 1]) {
+            const swayScale = distance > 40 ? 1.25 : 0.8;
+            drawMirroredCameraExposure(
+                context,
+                video,
+                direction * (distance * intensity + horizontalSway * swayScale),
+                direction * (verticalShift * intensity + verticalSway),
+                opacity * intensity,
+                'screen',
+            );
+        }
+    }
 }
 
 export function drawCrackOverlay(

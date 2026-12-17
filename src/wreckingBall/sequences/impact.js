@@ -94,10 +94,17 @@ export function drawImpactSequence(
     timeline,
     target,
     direction,
+    breathalyzerValue = 0,
 ) {
     const timing = SEQUENCE_CONFIG.impact;
     const secondsSinceHit = timeline.progress * timing.visualDuration;
-    drawCameraFrame(context, video);
+    drawCameraFrame(
+        context,
+        video,
+        breathalyzerValue,
+        timeline.totalElapsed ?? timeline.elapsed,
+        0,
+    );
     const shake =
         secondsSinceHit < timing.shakeDuration
             ? timing.shakeAmplitude *

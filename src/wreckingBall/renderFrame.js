@@ -37,6 +37,7 @@ export function renderWreckingBallFrame({
             timeline,
             selectedTarget,
             direction,
+            breathalyzerValue,
         );
     } else if (sequence === 'impact') {
         drawImpactSequence(
@@ -46,13 +47,26 @@ export function renderWreckingBallFrame({
             timeline,
             selectedTarget,
             direction,
+            breathalyzerValue,
         );
     } else if (sequence === 'portrait') {
-        drawPortraitSequence(context, video);
+        drawPortraitSequence(context, video, timeline, breathalyzerValue);
     } else if (sequence === 'poseLabel') {
-        drawPoseLabelSequence(context, video, assets);
+        drawPoseLabelSequence(
+            context,
+            video,
+            assets,
+            timeline,
+            breathalyzerValue,
+        );
     } else if (sequence === 'countdown') {
-        drawCountdownSequence(context, video, assets, timeline);
+        drawCountdownSequence(
+            context,
+            video,
+            assets,
+            timeline,
+            breathalyzerValue,
+        );
     } else {
         drawPhotoPairSequence(context, assets, timeline, photoPair);
     }
