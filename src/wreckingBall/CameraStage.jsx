@@ -143,6 +143,8 @@ export function CameraStage({
     ];
     const { component: CurrentStage, props: currentStageProps } =
         stageDefinitions[stageIndex];
+    const stageKey =
+        stageIndex === CAMERA_STAGE.RESULT ? CAMERA_STAGE.SESSION : stageIndex;
 
     return (
         <main className="grid w-full justify-items-center gap-2.5">
@@ -153,7 +155,7 @@ export function CameraStage({
                 muted
             />
             <div
-                key={stageIndex}
+                key={stageKey}
                 className={`${stageIndex === CAMERA_STAGE.RESULT ? '' : 'animate-stage-enter'} flex w-full justify-center motion-reduce:animate-none`}
             >
                 <CurrentStage {...currentStageProps} />
