@@ -4,13 +4,8 @@
 }
 
 .animate-result-preview-enter {
-    animation: result-preview-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: result-preview-enter 1800ms cubic-bezier(0.22, 1, 0.36, 1) both;
     transform-origin: center;
-}
-
-.animate-result-actions-enter {
-    animation: result-actions-enter 450ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms
-        both;
 }
 
 .animate-ball-enter {
@@ -73,9 +68,9 @@
 
 @keyframes result-preview-enter {
     from {
-        opacity: 0;
-        filter: blur(10px);
-        transform: scale(1.045);
+        opacity: 0.65;
+        filter: blur(8px);
+        transform: scale(0.86);
     }
     to {
         opacity: 1;
@@ -84,21 +79,9 @@
     }
 }
 
-@keyframes result-actions-enter {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 24px, 0) scale(0.82);
-    }
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .animate-stage-enter,
     .animate-result-preview-enter,
-    .animate-result-actions-enter,
     .animate-ball-enter,
     .animate-ball-swing,
     .animate-cue-enter {

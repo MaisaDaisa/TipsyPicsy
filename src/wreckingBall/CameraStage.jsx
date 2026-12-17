@@ -154,7 +154,7 @@ export function CameraStage({
             />
             <div
                 key={stageIndex}
-                className="animate-stage-enter flex w-full justify-center motion-reduce:animate-none"
+                className={`${stageIndex === CAMERA_STAGE.RESULT ? '' : 'animate-stage-enter'} flex w-full justify-center motion-reduce:animate-none`}
             >
                 <CurrentStage {...currentStageProps} />
             </div>

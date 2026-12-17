@@ -57,7 +57,10 @@ export function drawSwingSequence(
 ) {
     const timing = SEQUENCE_CONFIG.swing;
     const progress = timeline.progress;
-    const turnCueFade = 1 - smooth(progress / timing.cueProgress[0]);
+    const turnCueProgress = clamp(timing.turnCueDuration / timing.duration);
+    const cueProgress = [turnCueProgress, ...timing.cueProgress];
+    const turnCueFade =
+        turnCueProgress > 0 ? 1 - smooth(progress / turnCueProgress) : 0;
     drawCameraFrame(
         context,
         video,
@@ -87,11 +90,9 @@ export function drawSwingSequence(
     }
 
     drawBall(context, assets, ballX, ballY, ballWidth, angle);
-    const cueIndex = timing.cueProgress.findIndex(
-        (threshold) => progress < threshold,
-    );
+    const cueIndex = cueProgress.findIndex((threshold) => progress < threshold);
     const cue = ['turn', 'eeny', 'meeny', 'miney'][
-        cueIndex === -1 ? timing.cueProgress.length : cueIndex
+        cueIndex === -1 ? cueProgress.length : cueIndex
     ];
     drawAsset(context, assets, cue, 600, 647, 620, 0, cue === 'meeny' ? 4 : -4);
 }

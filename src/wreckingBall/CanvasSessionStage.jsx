@@ -19,7 +19,7 @@ function ResultActions({ onRestart, onSave, isSaving }) {
         <>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
             <div className="pointer-events-none absolute inset-0 border border-brand-yellow" />
-            <div className="animate-result-actions-enter absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
+            <div className="absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
                 <button
                     className={resultActionClass}
                     onClick={onRestart}
