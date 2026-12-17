@@ -8,30 +8,33 @@ import { drawPhotoPairSequence } from './sequences/photoPair.js';
 import { drawPortraitSequence } from './sequences/portrait.js';
 import { drawSwingSequence } from './sequences/swing.js';
 
-export function renderWreckingBallFrame({ canvas, video, assets, seconds, target, photoPair }) {
+const PHOTO_PAIR_PREP_RATIO = 2 / 6.3;
+
+export function renderWreckingBallFrame({ canvas, video, assets, timeline, target, photoPair }) {
   const context = canvas?.getContext('2d');
   if (!context) return;
   context.fillStyle = getPalette().ink;
   context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-  if (seconds < 0) return;
+  if (!timeline) return;
 
   const selectedTarget = target || { x: 600, y: 240 };
   const direction = selectedTarget.x > 600 ? -1 : 1;
+  const { sequence, elapsed, duration } = timeline;
 
-  if (seconds < 3) {
-    drawBlowSequence(context, video, assets, seconds);
-  } else if (seconds < 7) {
-    drawSwingSequence(context, video, assets, seconds, selectedTarget, direction);
-  } else if (seconds < 12) {
-    drawImpactSequence(context, video, assets, seconds, selectedTarget, direction);
-  } else if (seconds < 13) {
+  if (sequence === 'blow') {
+    drawBlowSequence(context, video, assets, elapsed, duration);
+  } else if (sequence === 'swing') {
+    drawSwingSequence(context, video, assets, elapsed, duration, selectedTarget, direction);
+  } else if (sequence === 'impact') {
+    drawImpactSequence(context, video, assets, elapsed, duration, selectedTarget, direction);
+  } else if (sequence === 'portrait') {
     drawPortraitSequence(context, video, assets);
-  } else if (seconds < 16) {
-    drawCountdownSequence(context, video, assets, seconds);
+  } else if (sequence === 'countdown') {
+    drawCountdownSequence(context, video, assets, elapsed, duration);
   } else {
-    drawPhotoPairSequence(context, assets, seconds, photoPair);
+    drawPhotoPairSequence(context, assets, elapsed, duration, photoPair);
   }
 
-  if (seconds >= 0 && seconds < 18) drawAsset(context, assets, 'discard', 1093, 55, 144);
+  const showDiscard = sequence !== 'photoPair' || elapsed < duration * PHOTO_PAIR_PREP_RATIO;
+  if (showDiscard) drawAsset(context, assets, 'discard', 1093, 55, 144);
 }

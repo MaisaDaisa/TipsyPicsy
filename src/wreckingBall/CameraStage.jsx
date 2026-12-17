@@ -1,14 +1,13 @@
-import { useState } from 'react';
 import { QrResultScreen } from './QrResultScreen.jsx';
 import { useGalleryQr } from './hooks/useGalleryQr.js';
 import { IdleScreen } from './IdleScreen.jsx';
+import { PhotoUploadStatus } from './PhotoUploadStatus.jsx';
+import { RotateCcw, Save } from 'lucide-react';
 
-const actionClass = 'flex min-h-12 w-full items-center justify-center border border-brand-yellow px-4 py-2.5 text-center text-[13px] font-extrabold text-brand-yellow transition-colors hover:border-paper hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait disabled:opacity-70';
-const primaryActionClass = `${actionClass} bg-brand-yellow text-ink`;
+const resultActionClass = 'group grid size-14 place-items-center rounded-full border-2 border-brand-yellow bg-ink/90 text-brand-yellow shadow-lg transition hover:scale-105 hover:bg-brand-yellow hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait disabled:opacity-70 sm:size-16';
 
-export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, cameraError, pairUrl, sessionStarted, sessionComplete, onStart, onRestart }) {
+export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, cameraError, pairUrl, photoPreview, sessionStarted, sessionComplete, onStart, onRestart }) {
   const galleryQr = useGalleryQr();
-  const [confirmRestart, setConfirmRestart] = useState(false);
 
   const startSequence = () => {
     galleryQr.clear();
@@ -19,7 +18,6 @@ export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, camer
 
   const restartSession = () => {
     galleryQr.clear();
-    setConfirmRestart(false);
     onRestart();
   };
 
@@ -38,35 +36,28 @@ export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, camer
           {!sessionStarted ? (
             <IdleScreen assetsReady={assetsReady} assetsRef={assetsRef} cameraError={cameraError} onStart={startSequence} />
           ) : sessionComplete ? (
-            <section className="grid aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] grid-cols-2 overflow-hidden border border-brand-yellow bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]" aria-label="Photo result and actions">
-              <div className="flex min-h-0 min-w-0 items-center justify-center overflow-hidden bg-ink">
-                <canvas ref={canvasRef} className="block h-full w-full object-cover" width="1200" height="800" />
-              </div>
-              <div className="flex min-w-0 flex-col items-center justify-center gap-4 border-l border-brand-yellow p-[clamp(12px,3vw,36px)] max-[500px]:gap-2 max-[500px]:p-2">
-                <button className={primaryActionClass} onClick={savePhotoPair} disabled={galleryQr.isGenerating}>
-                  {galleryQr.isGenerating ? 'PREPARING QR…' : 'SAVE'}
-                </button>
-                <button className={actionClass} onClick={() => setConfirmRestart(true)}>RESTART</button>
-              </div>
-            </section>
+            galleryQr.isGenerating ? (
+              <PhotoUploadStatus photos={photoPreview} />
+            ) : (
+              <section className="relative aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden border border-brand-yellow bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]" aria-label="Photo result and actions">
+                <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" width="1200" height="800" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
+                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
+                  <button className={resultActionClass} onClick={restartSession} aria-label="Restart session" title="Restart session">
+                    <RotateCcw aria-hidden="true" className="size-6 sm:size-7" strokeWidth={2.5} />
+                  </button>
+                  <button className={resultActionClass} onClick={savePhotoPair} disabled={galleryQr.isGenerating} aria-label="Save photos" title="Save photos">
+                    <Save aria-hidden="true" className="size-6 sm:size-7" strokeWidth={2.5} />
+                  </button>
+                </div>
+              </section>
+            )
           ) : (
             <button className="block w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden border-0 bg-ink p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]" onClick={startSequence} disabled={!assetsReady} aria-label="Start the Wrecking Ball camera sequence">
               <canvas ref={canvasRef} className="block aspect-[3/2] h-auto w-full bg-ink" width="1200" height="800" />
             </button>
           )}
           {galleryQr.error && <p className="m-0 max-w-[560px] text-center text-sm text-brand-yellow" role="alert">{galleryQr.error}</p>}
-          {confirmRestart && (
-            <div className="fixed inset-0 z-10 grid place-items-center bg-ink/75 p-5">
-              <section className="w-full max-w-[420px] border border-brand-yellow bg-panel p-[26px] text-center text-brand-yellow" role="alertdialog" aria-modal="true" aria-labelledby="restart-title">
-                <h2 id="restart-title" className="m-0 mb-2.5 text-[clamp(20px,3vw,28px)] font-bold">Restart this session?</h2>
-                <p className="m-0 mb-[22px] text-sm text-paper">You’ll return to the start screen.</p>
-                <div className="flex justify-center gap-2.5">
-                  <button className={actionClass} onClick={() => setConfirmRestart(false)}>CANCEL</button>
-                  <button className={primaryActionClass} onClick={restartSession}>RESTART</button>
-                </div>
-              </section>
-            </div>
-          )}
         </>
       )}
     </main>

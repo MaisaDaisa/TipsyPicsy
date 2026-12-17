@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { getPalette } from '../palette.js';
 
-const BREAKDOWN_CAPTURE_TIME = 7;
+const BREAKDOWN_CAPTURE_PROGRESS = 0.05;
 
 function capturePhoto(video) {
   if (!video || video.readyState < 2 || !video.videoWidth) return '';
@@ -35,10 +35,12 @@ export function usePhotoPair(videoRef) {
   const photosRef = useRef({ breakdown: '', coverup: '' });
   const capturedRef = useRef({ breakdown: false, coverup: false });
   const [pairUrl, setPairUrl] = useState('');
+  const [photoPreview, setPhotoPreview] = useState(null);
 
   const composePair = useCallback(async () => {
     const { breakdown, coverup } = photosRef.current;
     if (!breakdown || !coverup) return;
+    setPhotoPreview({ breakdown, coverup });
     const overlay = await loadImage('/frames/overlay.svg');
     if (!overlay) return;
 
@@ -64,12 +66,12 @@ export function usePhotoPair(videoRef) {
     setPairUrl(canvas.toDataURL('image/jpeg', 0.94));
   }, []);
 
-  const captureAt = useCallback((seconds) => {
-    if (seconds >= BREAKDOWN_CAPTURE_TIME && !capturedRef.current.breakdown) {
+  const captureAt = useCallback((timeline) => {
+    if (timeline.sequence === 'impact' && timeline.elapsed >= timeline.duration * BREAKDOWN_CAPTURE_PROGRESS && !capturedRef.current.breakdown) {
       capturedRef.current.breakdown = true;
       photosRef.current.breakdown = capturePhoto(videoRef.current);
     }
-    if (seconds >= 16 && !capturedRef.current.coverup) {
+    if (timeline.sequence === 'photoPair' && !capturedRef.current.coverup) {
       capturedRef.current.coverup = true;
       photosRef.current.coverup = capturePhoto(videoRef.current);
       void composePair();
@@ -81,7 +83,8 @@ export function usePhotoPair(videoRef) {
     photosRef.current = { breakdown: '', coverup: '' };
     pairRef.current = null;
     setPairUrl('');
+    setPhotoPreview(null);
   }, []);
 
-  return { pairRef, pairUrl, captureAt, reset };
+  return { pairRef, pairUrl, photoPreview, captureAt, reset };
 }

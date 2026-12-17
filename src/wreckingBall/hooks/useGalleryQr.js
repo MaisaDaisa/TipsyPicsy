@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import QRCode from 'qrcode';
 import { getPalette } from '../palette.js';
 
+const SIMULATED_UPLOAD_DELAY_MS = 1200;
+
 function createSessionValue() {
   return globalThis.crypto?.randomUUID?.()
     ?? `wb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -16,10 +18,24 @@ export function useGalleryQr() {
     setError('');
     setIsGenerating(true);
     try {
-      // TODO: Upload photoPair to the gallery backend and use its returned public URL.
-      const sessionValue = createSessionValue();
+      if (!photoPair) throw new Error('Photo pair is not ready');
+
+      // TODO: POST photoPair to the gallery API and wait for its 200/OK receipt.
+      // The API should return a gallery URL or session value for the frontend QR.
+      const uploadResponse = await new Promise((resolve) => {
+        window.setTimeout(() => resolve({
+          ok: true,
+          status: 'received',
+          sessionValue: createSessionValue(),
+        }), SIMULATED_UPLOAD_DELAY_MS);
+      });
+      if (!uploadResponse.ok || uploadResponse.status !== 'received') {
+        throw new Error('The gallery did not acknowledge the photos');
+      }
+
+      // QR generation stays in the browser after the upload acknowledgment.
       const galleryUrl = new URL('https://example.com/');
-      galleryUrl.searchParams.set('session', sessionValue);
+      galleryUrl.searchParams.set('session', uploadResponse.sessionValue);
       const redirectUrl = new URL('https://httpbin.org/redirect-to');
       redirectUrl.searchParams.set('url', galleryUrl.toString());
       const colors = getPalette();

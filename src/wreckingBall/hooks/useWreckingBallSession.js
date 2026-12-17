@@ -15,7 +15,7 @@ export function useWreckingBallSession() {
   const assets = useMotionAssets();
   const photos = usePhotoPair(camera.videoRef);
   const targetRef = useFaceTracking(camera.videoRef, camera.started, clockRef);
-  const captureAt = useCallback((seconds) => photos.captureAt(seconds), [photos.captureAt]);
+  const captureAt = useCallback((timeline) => photos.captureAt(timeline), [photos.captureAt]);
   const completeSequence = useCallback(() => setSessionComplete(true), []);
 
   useCanvasSequence({
@@ -59,6 +59,7 @@ export function useWreckingBallSession() {
     cameraError: camera.error,
     assetsReady: assets.ready,
     pairUrl: photos.pairUrl,
+    photoPreview: photos.photoPreview,
     sessionStarted,
     sessionComplete,
     startSequence,

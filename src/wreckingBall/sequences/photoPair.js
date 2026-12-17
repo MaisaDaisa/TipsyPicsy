@@ -1,9 +1,11 @@
 import { drawAsset } from '../drawing.js';
 
-export function drawPhotoPairSequence(context, assets, seconds, photoPair) {
+const PREPARATION_RATIO = 2 / 6.3;
+
+export function drawPhotoPairSequence(context, assets, seconds, duration, photoPair) {
   if (photoPair) {
     context.drawImage(photoPair, 375, 0, 450, 800);
     return;
   }
-  drawAsset(context, assets, seconds < 18 ? 'prep' : 'print', 600, 400, 1200, 800);
+  drawAsset(context, assets, seconds < duration * PREPARATION_RATIO ? 'prep' : 'print', 600, 400, 1200, 800);
 }

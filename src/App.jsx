@@ -12,6 +12,7 @@ export default function App() {
       assetsReady={session.assetsReady}
       cameraError={session.cameraError}
       pairUrl={session.pairUrl}
+      photoPreview={session.photoPreview}
       sessionStarted={session.sessionStarted}
       sessionComplete={session.sessionComplete}
       onStart={session.startSequence}

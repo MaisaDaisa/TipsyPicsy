@@ -1,6 +1,37 @@
 export const CANVAS_WIDTH = 1200;
 export const CANVAS_HEIGHT = 800;
-export const SEQUENCE_LENGTH = 22.3;
+// Adjust these durations to change pacing; each sequence starts after the previous one.
+export const SEQUENCE_DURATIONS = {
+  blow: 3,
+  swing: 4,
+  impact: 5,
+  portrait: 1,
+  countdown: 3,
+  photoPair: 6.3,
+};
+export const SEQUENCE_LENGTH = Object.values(SEQUENCE_DURATIONS).reduce((total, duration) => total + duration, 0);
+
+const SEQUENCE_ORDER = Object.entries(SEQUENCE_DURATIONS);
+
+export function getSequenceTimeline(totalElapsed) {
+  let elapsed = Math.max(0, Math.min(totalElapsed, SEQUENCE_LENGTH));
+
+  for (let index = 0; index < SEQUENCE_ORDER.length; index += 1) {
+    const [sequence, duration] = SEQUENCE_ORDER[index];
+    const isLastSequence = index === SEQUENCE_ORDER.length - 1;
+    if (elapsed < duration || isLastSequence) {
+      return {
+        sequence,
+        elapsed: Math.min(elapsed, duration),
+        duration,
+        totalElapsed: Math.min(totalElapsed, SEQUENCE_LENGTH),
+      };
+    }
+    elapsed -= duration;
+  }
+
+  return null;
+}
 export const VISION_VERSION = '1.4.0';
 export const FACE_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
 

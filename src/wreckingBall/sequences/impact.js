@@ -23,10 +23,10 @@ function drawImpactMark(context, assets, secondsSinceHit, target) {
   context.stroke();
 }
 
-export function drawImpactSequence(context, video, assets, seconds, target, direction) {
-  const secondsSinceHit = seconds - 7;
+export function drawImpactSequence(context, video, assets, seconds, duration, target, direction) {
+  const secondsSinceHit = seconds / duration * 5;
   drawCameraFrame(context, video);
-  const shake = seconds < 7.32 ? 8 * (1 - clamp(secondsSinceHit / 0.32)) * Math.sin(secondsSinceHit * 23) : 0;
+  const shake = secondsSinceHit < 0.32 ? 8 * (1 - clamp(secondsSinceHit / 0.32)) * Math.sin(secondsSinceHit * 23) : 0;
   context.save();
   context.translate(shake, shake * 1.5);
   context.save();
@@ -43,11 +43,11 @@ export function drawImpactSequence(context, video, assets, seconds, target, dire
   drawImpactMark(context, assets, secondsSinceHit, target);
   context.restore();
 
-  if (seconds < 7.42) {
+  if (secondsSinceHit < 0.42) {
     drawAsset(context, assets, 'you', target.x, 605, 374 + 45 * Math.sin(clamp(secondsSinceHit / 0.3) * Math.PI), 0, -5);
     return;
   }
-  drawRoast(context, assets, 0, seconds - 7.42, 0.66, 561, 522, 722, ROAST_REVEAL_PROGRESS);
-  drawRoast(context, assets, 1, seconds - 8.22, 0.66, 605, 607, 918, ROAST_REVEAL_PROGRESS);
-  drawRoast(context, assets, 2, seconds - 9.18, 0.66, 651, 703, 557, ROAST_REVEAL_PROGRESS);
+  drawRoast(context, assets, 0, secondsSinceHit - 0.42, 0.66, 561, 522, 722, ROAST_REVEAL_PROGRESS);
+  drawRoast(context, assets, 1, secondsSinceHit - 1.22, 0.66, 605, 607, 918, ROAST_REVEAL_PROGRESS);
+  drawRoast(context, assets, 2, secondsSinceHit - 2.18, 0.66, 651, 703, 557, ROAST_REVEAL_PROGRESS);
 }

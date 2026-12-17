@@ -36,6 +36,13 @@ export function IdleScreen({ assetsReady, assetsRef, cameraError, onStart }) {
           height={CANVAS_HEIGHT}
           aria-hidden="true"
         />
+        <span className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-[9%] w-[6%] -translate-x-1/2 bg-ink" aria-hidden="true" />
+        <img
+          className="pointer-events-none absolute bottom-[1.5%] left-1/2 z-20 w-[4.4%] -translate-x-1/2"
+          src="/labels/arrow.svg"
+          alt=""
+          aria-hidden="true"
+        />
       </button>
       {cameraError && <p className="m-0 mt-2.5 max-w-150 text-center text-sm text-brand-yellow">{cameraError}</p>}
     </div>
