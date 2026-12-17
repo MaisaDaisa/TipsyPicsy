@@ -106,6 +106,7 @@ export const SEQUENCE_CONFIG = {
         youDuration: 0.42,
         youPulseDuration: 0.3,
         youPulseAngleRadians: Math.PI,
+        roastDelay: 0.5,
         roastStarts: [0.42, 1.22, 2.18],
         roastDuration: 0.66,
     },

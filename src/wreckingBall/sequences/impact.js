@@ -175,7 +175,7 @@ export function drawImpactSequence(
             context,
             assets,
             index,
-            secondsSinceHit - start,
+            secondsSinceHit - start - timing.roastDelay,
             timing.roastDuration,
             centerX,
             centerY,
