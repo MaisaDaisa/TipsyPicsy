@@ -47,7 +47,6 @@ export const ROAST_REVEAL_PROGRESS = [
 ];
 
 export const MOTION_ASSETS = {
-    prep: '/labels/prep.svg',
     idle: '/photos/idle.jpg',
     pose: '/labels/pose.svg',
     countdown3: '/labels/3.svg',

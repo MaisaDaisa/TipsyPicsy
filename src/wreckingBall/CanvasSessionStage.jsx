@@ -14,14 +14,7 @@ function SessionPlayback() {
     return null;
 }
 
-function ResultActions({ onRestart, onSave }) {
-    const { next } = useStageContext();
-
-    const savePhotoPair = () => {
-        next();
-        onSave();
-    };
-
+function ResultActions({ onRestart, onSave, isSaving }) {
     return (
         <>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
@@ -41,7 +34,8 @@ function ResultActions({ onRestart, onSave }) {
                 </button>
                 <button
                     className={resultActionClass}
-                    onClick={savePhotoPair}
+                    onClick={onSave}
+                    disabled={isSaving}
                     aria-label="Save photos"
                     title="Save photos"
                 >
@@ -64,17 +58,18 @@ const stageOverlays = {
 export function CanvasSessionStage({
     canvasRef,
     sessionComplete,
+    isSaving,
     onRestart,
     onSave,
 }) {
-    const { index: stageIndex, next } = useStageContext();
+    const { index: stageIndex, choose } = useStageContext();
     const StageOverlay = stageOverlays[stageIndex];
 
     useEffect(() => {
         if (stageIndex === CAMERA_STAGE.SESSION && sessionComplete) {
-            next();
+            choose(CAMERA_STAGE.RESULT);
         }
-    }, [next, sessionComplete, stageIndex]);
+    }, [choose, sessionComplete, stageIndex]);
 
     return (
         <section
@@ -87,7 +82,11 @@ export function CanvasSessionStage({
                 width="1200"
                 height="800"
             />
-            <StageOverlay onRestart={onRestart} onSave={onSave} />
+            <StageOverlay
+                onRestart={onRestart}
+                onSave={onSave}
+                isSaving={isSaving}
+            />
         </section>
     );
 }

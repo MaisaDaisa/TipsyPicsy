@@ -82,6 +82,7 @@ export function CameraStage({
     }, [returnToLanding, stageIndex]);
 
     const savePhotoPair = () => {
+        choose(CAMERA_STAGE.PHOTO_UPLOAD);
         void galleryQr.createQr(pairUrl);
     };
 
@@ -108,6 +109,7 @@ export function CameraStage({
             props: {
                 canvasRef,
                 sessionComplete,
+                isSaving: galleryQr.isGenerating,
                 onRestart: returnToLanding,
                 onSave: savePhotoPair,
             },
@@ -140,6 +142,14 @@ export function CameraStage({
                 muted
             />
             <CurrentStage {...currentStageProps} />
+            {galleryQr.error && (
+                <p
+                    className="m-0 max-w-150 text-center text-sm text-brand-yellow"
+                    role="alert"
+                >
+                    {galleryQr.error}
+                </p>
+            )}
         </main>
     );
 }

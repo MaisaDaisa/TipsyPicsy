@@ -1,4 +1,4 @@
-import { PHOTO_PAIR_LAYOUT, SEQUENCE_CONFIG } from '../../constants/index.js';
+import { PHOTO_PAIR_LAYOUT } from '../../constants/index.js';
 import { drawAsset } from '../drawing.js';
 
 export function drawPhotoPairSequence(context, assets, timeline, photoPair) {
@@ -12,9 +12,5 @@ export function drawPhotoPairSequence(context, assets, timeline, photoPair) {
         );
         return;
     }
-    const label =
-        timeline.progress < SEQUENCE_CONFIG.photoPair.prepProgress
-            ? 'prep'
-            : 'print';
-    drawAsset(context, assets, label, 600, 400, 1200, 800);
+    drawAsset(context, assets, 'print', 600, 400, 1200, 800);
 }

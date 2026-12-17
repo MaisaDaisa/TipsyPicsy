@@ -60,7 +60,6 @@ export const SEQUENCE_CONFIG = {
     },
     photoPair: {
         duration: 6.3,
-        prepProgress: 2 / 6.3,
         coverupCaptureProgress: 0,
     },
     galleryUpload: {
