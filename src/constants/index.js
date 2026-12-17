@@ -1,4 +1,5 @@
-export { SEQUENCE_CONFIG, SEQUENCE_TEST_RANGES, TOTAL_SEQUENCE_DURATION, getSequenceStartTime, resolveSequenceTestValue, resolveSequenceTimeline } from './time.js';
+export { SEQUENCE_CONFIG, TOTAL_SEQUENCE_DURATION, resolveSequenceTimeline } from './time.js';
+export { BREATHALYZER_RANGES, resolveBreathalyzerSensor } from './breathalyzer.js';
 
 export const CANVAS_WIDTH = 1200;
 export const CANVAS_HEIGHT = 800;
@@ -47,5 +48,9 @@ export const MOTION_ASSETS = {
   roast1: '/labels/roast1.svg',
   roast2: '/labels/roast2.svg',
   roast3: '/labels/roast3.svg',
-  b4: '/labels/b4.svg',
+  sensor0: '/labels/sensor-0.svg',
+  sensor1: '/labels/sensor-1.svg',
+  sensor2: '/labels/sensor-2.svg',
+  sensor3: '/labels/sensor-3.svg',
+  sensor4: '/labels/sensor-4.svg',
 };

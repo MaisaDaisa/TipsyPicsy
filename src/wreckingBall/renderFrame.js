@@ -8,7 +8,7 @@ import { drawPortraitSequence } from './sequences/portrait.js';
 import { drawSwingSequence } from './sequences/swing.js';
 
 
-export function renderWreckingBallFrame({ canvas, video, assets, timeline, target, photoPair }) {
+export function renderWreckingBallFrame({ canvas, video, assets, timeline, target, photoPair, breathalyzerValue = 0 }) {
   const context = canvas?.getContext('2d');
   if (!context) return;
   context.fillStyle = getPalette().ink;
@@ -20,7 +20,7 @@ export function renderWreckingBallFrame({ canvas, video, assets, timeline, targe
   const { sequence, elapsed, duration } = timeline;
 
   if (sequence === 'blow') {
-    drawBlowSequence(context, video, assets, timeline);
+    drawBlowSequence(context, video, assets, timeline, breathalyzerValue);
   } else if (sequence === 'swing') {
     drawSwingSequence(context, video, assets, timeline, selectedTarget, direction);
   } else if (sequence === 'impact') {

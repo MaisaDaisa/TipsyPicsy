@@ -3,7 +3,6 @@ import { useGalleryQr } from './hooks/useGalleryQr.js';
 import { IdleScreen } from './IdleScreen.jsx';
 import { PhotoUploadStatus } from './PhotoUploadStatus.jsx';
 import { RotateCcw, Save } from 'lucide-react';
-import { resolveSequenceTestValue } from '../constants/index.js';
 
 const resultActionClass = 'group grid size-14 place-items-center rounded-full border-2 border-brand-yellow bg-ink/90 text-brand-yellow shadow-lg transition hover:scale-105 hover:bg-brand-yellow hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait disabled:opacity-70 sm:size-16';
 
@@ -12,18 +11,6 @@ export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, camer
 
   const startSequence = () => {
     galleryQr.clear();
-    if (import.meta.env.DEV) {
-      const input = window.prompt('Temporary sequence test: enter a value from 0 to 100, or leave blank to run the full sequence.');
-      if (input?.trim()) {
-        const selection = resolveSequenceTestValue(Number(input));
-        if (!selection) {
-          window.alert('Enter a number from 0 to 100.');
-          return;
-        }
-        onStart(selection.sequence);
-        return;
-      }
-    }
     onStart();
   };
 
