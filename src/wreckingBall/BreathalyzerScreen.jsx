@@ -34,7 +34,7 @@ export function BreathalyzerScreen({
     }, [assetsReady, assetsRef]);
 
     return (
-        <div className="animate-breathalyzer-enter w-full motion-reduce:animate-none">
+        <div className="w-full">
             <button
                 className="relative block aspect-3/2 w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-300 overflow-hidden border-0 bg-ink p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
                 onClick={startTest}

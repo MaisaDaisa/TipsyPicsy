@@ -19,7 +19,7 @@ function ResultActions({ onRestart, onSave, isSaving }) {
         <>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
             <div className="pointer-events-none absolute inset-0 border border-brand-yellow" />
-            <div className="absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
+            <div className="animate-result-actions-enter absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
                 <button
                     className={resultActionClass}
                     onClick={onRestart}
@@ -73,12 +73,12 @@ export function CanvasSessionStage({
 
     return (
         <section
-            className={`relative aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))] ${stageIndex === CAMERA_STAGE.RESULT ? 'animate-photo-preview-enter motion-reduce:animate-none' : ''}`}
+            className="relative aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
             aria-label={stageLabels[stageIndex]}
         >
             <canvas
                 ref={canvasRef}
-                className="absolute inset-0 block h-full w-full"
+                className={`absolute inset-0 block h-full w-full ${stageIndex === CAMERA_STAGE.RESULT ? 'animate-result-preview-enter' : ''}`}
                 width="1200"
                 height="800"
             />

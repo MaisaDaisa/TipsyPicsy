@@ -18,7 +18,7 @@ export function PhotoUploadStatus({ photos, result, error }) {
 
     return (
         <section
-            className="animate-photo-preview-enter flex aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] flex-col overflow-hidden bg-ink px-[clamp(16px,3.2vw,38px)] py-[clamp(14px,2.5vw,30px)] text-brand-yellow motion-reduce:animate-none max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
+            className="flex aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] flex-col overflow-hidden bg-ink px-[clamp(16px,3.2vw,38px)] py-[clamp(14px,2.5vw,30px)] text-brand-yellow max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
             role="status"
             aria-live="polite"
             aria-label="Getting your photos ready"

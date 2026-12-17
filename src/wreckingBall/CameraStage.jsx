@@ -141,7 +141,12 @@ export function CameraStage({
                 playsInline
                 muted
             />
-            <CurrentStage {...currentStageProps} />
+            <div
+                key={stageIndex}
+                className="animate-stage-enter flex w-full justify-center motion-reduce:animate-none"
+            >
+                <CurrentStage {...currentStageProps} />
+            </div>
             {galleryQr.error && (
                 <p
                     className="m-0 max-w-150 text-center text-sm text-brand-yellow"
