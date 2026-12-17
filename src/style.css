@@ -20,4 +20,23 @@
 @theme {
     --font-sans: 'Sora', sans-serif;
     --font-display: 'Soulcraft', 'Sora', sans-serif;
+    --animate-loading-dots: loading-dots
+        var(--loading-dots-cycle-duration, 2.4s) steps(1, end) infinite;
+
+    @keyframes loading-dots {
+        0%,
+        32.99% {
+            content: '.';
+        }
+
+        33%,
+        65.99% {
+            content: '..';
+        }
+
+        66%,
+        100% {
+            content: '...';
+        }
+    }
 }

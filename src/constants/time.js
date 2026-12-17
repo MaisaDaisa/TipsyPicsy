@@ -42,9 +42,6 @@ export const SEQUENCE_CONFIG = {
         resultSave: {
             duration: 0.55,
         },
-        loadingDots: {
-            transitionDuration: 0.12,
-        },
     },
     idle: {
         duration: null,
@@ -129,7 +126,7 @@ export const SEQUENCE_CONFIG = {
     },
     galleryUpload: {
         simulatedAcknowledgementDelayMs: 5000,
-        loadingDotsCycleDurationMs: 1200,
+        loadingDotsCycleDurationMs: 2400,
     },
 };
 
