@@ -6,71 +6,72 @@ import { useMotionAssets } from './useMotionAssets.js';
 import { usePhotoPair } from './usePhotoPair.js';
 
 export function useWreckingBallSession() {
-  const canvasRef = useRef(null);
-  const clockRef = useRef({ active: false, startedAt: 0, time: -1 });
-  // TODO: Update this ref with readings from the breathalyzer sensor.
-  const breathalyzerValueRef = useRef(0);
-  const impactTargetRef = useRef(null);
-  const [sessionStarted, setSessionStarted] = useState(false);
-  const [sessionComplete, setSessionComplete] = useState(false);
-  const camera = useCamera();
-  const assets = useMotionAssets();
-  const photos = usePhotoPair(camera.videoRef);
-  const targetRef = useFaceTracking(camera.videoRef, camera.started, clockRef);
-  const captureAt = useCallback((timeline) => photos.captureAt(timeline), [photos.captureAt]);
-  const completeSequence = useCallback(() => setSessionComplete(true), []);
+    const canvasRef = useRef(null);
+    const clockRef = useRef({ active: false, startedAt: 0, time: -1 });
+    // TODO: Update this ref with readings from the breathalyzer sensor.
+    const breathalyzerValueRef = useRef(0);
+    const impactTargetRef = useRef(null);
+    const [sessionStarted, setSessionStarted] = useState(false);
+    const [sessionComplete, setSessionComplete] = useState(false);
+    const camera = useCamera();
+    const assets = useMotionAssets();
+    const photos = usePhotoPair(camera.videoRef);
+    const { startCamera, videoRef } = camera;
+    const { captureAt, pairRef, pairUrl, photoPreview, reset } = photos;
+    const targetRef = useFaceTracking(videoRef, camera.started, clockRef);
+    const completeSequence = useCallback(() => setSessionComplete(true), []);
 
-  useCanvasSequence({
-    active: sessionStarted,
-    ready: assets.ready,
-    canvasRef,
-    videoRef: camera.videoRef,
-    assetsRef: assets.assetsRef,
-    targetRef,
-    impactTargetRef,
-    pairRef: photos.pairRef,
-    clockRef,
-    breathalyzerValueRef,
-    onTime: captureAt,
-    onComplete: completeSequence,
-  });
+    useCanvasSequence({
+        active: sessionStarted,
+        ready: assets.ready,
+        canvasRef,
+        videoRef,
+        assetsRef: assets.assetsRef,
+        targetRef,
+        impactTargetRef,
+        pairRef,
+        clockRef,
+        breathalyzerValueRef,
+        onTime: captureAt,
+        onComplete: completeSequence,
+    });
 
-  const startSequence = useCallback(async () => {
-    if (clockRef.current.active || !assets.ready) return;
-    if (!await camera.startCamera()) return;
-    photos.reset();
-    targetRef.current = null;
-    impactTargetRef.current = null;
-    setSessionComplete(false);
-    setSessionStarted(true);
-    clockRef.current = {
-      active: true,
-      startedAt: performance.now(),
-      time: 0,
+    const startSequence = useCallback(async () => {
+        if (clockRef.current.active || !assets.ready) return;
+        if (!(await startCamera())) return;
+        reset();
+        targetRef.current = null;
+        impactTargetRef.current = null;
+        setSessionComplete(false);
+        setSessionStarted(true);
+        clockRef.current = {
+            active: true,
+            startedAt: performance.now(),
+            time: 0,
+        };
+    }, [assets.ready, reset, startCamera, targetRef]);
+
+    const restartSession = useCallback(() => {
+        reset();
+        targetRef.current = null;
+        impactTargetRef.current = null;
+        clockRef.current = { active: false, startedAt: 0, time: -1 };
+        setSessionComplete(false);
+        setSessionStarted(false);
+    }, [reset, targetRef]);
+
+    return {
+        canvasRef,
+        videoRef,
+        assetsRef: assets.assetsRef,
+        breathalyzerValueRef,
+        cameraError: camera.error,
+        assetsReady: assets.ready,
+        pairUrl,
+        photoPreview,
+        sessionStarted,
+        sessionComplete,
+        startSequence,
+        restartSession,
     };
-  }, [assets.ready, camera.startCamera, photos.reset, targetRef]);
-
-  const restartSession = useCallback(() => {
-    photos.reset();
-    targetRef.current = null;
-    impactTargetRef.current = null;
-    clockRef.current = { active: false, startedAt: 0, time: -1 };
-    setSessionComplete(false);
-    setSessionStarted(false);
-  }, [photos.reset, targetRef]);
-
-  return {
-    canvasRef,
-    videoRef: camera.videoRef,
-    assetsRef: assets.assetsRef,
-    breathalyzerValueRef,
-    cameraError: camera.error,
-    assetsReady: assets.ready,
-    pairUrl: photos.pairUrl,
-    photoPreview: photos.photoPreview,
-    sessionStarted,
-    sessionComplete,
-    startSequence,
-    restartSession,
-  };
 }

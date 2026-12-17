@@ -1,0 +1,26 @@
+resources/js/components/ui/*
+resources/views/mail/*
+storage/**
+
+AGENTS.md
+.ai/guidelines/*
+.agents/skills/*
+.ai/skills/*
+.junie/skills/*
+.claude/*
+coverage-report
+playwright-report
+.claude
+.junie/mcp/mcp.json
+.mcp.json
+CLAUDE.md
+boost.json
+public/adminer.css
+# Claude worktrees
+.claude/
+**/storage/
+**/vendor/
+**/node_modules/
+
+# Compact fixtures shared by the PHP and TS allocation tests
+tests/Fixtures/cash-flow-allocation/
