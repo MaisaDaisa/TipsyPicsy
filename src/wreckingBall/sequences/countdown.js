@@ -1,9 +1,11 @@
+import { SEQUENCE_CONFIG } from '../../constants/index.js';
 import { drawAsset, drawCameraFrame } from '../drawing.js';
 
-export function drawCountdownSequence(context, video, assets, seconds, duration) {
+export function drawCountdownSequence(context, video, assets, timeline) {
   drawCameraFrame(context, video);
-  const countIndex = Math.min(2, Math.floor(seconds / duration * 3));
-  const number = 3 - countIndex;
+  const timing = SEQUENCE_CONFIG.countdown;
+  const countIndex = Math.min(timing.count - 1, Math.floor(timeline.progress * timing.count));
+  const number = timing.count - countIndex;
   const rotation = { 3: -12, 2: 14, 1: -10 }[number];
   drawAsset(context, assets, `countdown${number}`, 600, 520, 105, 0, rotation);
 }

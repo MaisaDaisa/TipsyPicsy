@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from './constants.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../constants/index.js';
 import { drawIdleSequence } from './sequences/idle.js';
 
 export function IdleScreen({ assetsReady, assetsRef, cameraError, onStart }) {

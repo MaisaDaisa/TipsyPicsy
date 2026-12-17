@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getSequenceTimeline, SEQUENCE_LENGTH } from '../constants.js';
+import { resolveSequenceTimeline, TOTAL_SEQUENCE_DURATION } from '../../constants/index.js';
 import { renderWreckingBallFrame } from '../renderFrame.js';
 
 export function useCanvasSequence({ active, ready, canvasRef, videoRef, assetsRef, targetRef, impactTargetRef, pairRef, clockRef, onTime, onComplete }) {
@@ -15,17 +15,17 @@ export function useCanvasSequence({ active, ready, canvasRef, videoRef, assetsRe
         clock.time = seconds;
       }
 
-      let timeline = getSequenceTimeline(seconds);
+      let timeline = resolveSequenceTimeline(seconds);
       if (timeline?.sequence === 'impact' && !impactTargetRef.current) {
         impactTargetRef.current = targetRef.current ? { ...targetRef.current } : { x: 600, y: 230 };
       }
       if (clock.active) {
         onTime(timeline);
-        if (seconds >= SEQUENCE_LENGTH) {
+        if (seconds >= TOTAL_SEQUENCE_DURATION) {
           clock.active = false;
-          clock.time = SEQUENCE_LENGTH;
-          seconds = SEQUENCE_LENGTH;
-          timeline = getSequenceTimeline(seconds);
+          clock.time = TOTAL_SEQUENCE_DURATION;
+          seconds = TOTAL_SEQUENCE_DURATION;
+          timeline = resolveSequenceTimeline(seconds);
           onComplete();
         }
       }

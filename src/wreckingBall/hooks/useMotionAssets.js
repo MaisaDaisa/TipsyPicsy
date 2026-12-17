@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MOTION_ASSETS } from '../constants.js';
+import { MOTION_ASSETS } from '../../constants/index.js';
 
 function loadImage(source) {
   return new Promise((resolve, reject) => {

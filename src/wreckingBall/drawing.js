@@ -1,5 +1,5 @@
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from './constants.js';
-import { getPalette } from './palette.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../constants/index.js';
+import { getPalette } from '../constants/palette.js';
 
 export const clamp = (number, low = 0, high = 1) => Math.max(low, Math.min(high, number));
 export const smooth = (number) => (1 - Math.cos(Math.PI * clamp(number))) / 2;

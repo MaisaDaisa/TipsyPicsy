@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CANVAS_HEIGHT, CANVAS_WIDTH, FACE_MODEL_URL, VISION_VERSION } from '../constants.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH, FACE_ANCHOR_VERTICAL_RATIO, FACE_DETECTION_CONFIDENCE, FACE_MODEL_URL, resolveSequenceTimeline, VISION_VERSION } from '../../constants/index.js';
 
 export function useFaceTracking(videoRef, enabled, clockRef) {
   const detectorRef = useRef(null);
@@ -18,7 +18,7 @@ export function useFaceTracking(videoRef, enabled, clockRef) {
         const options = {
           baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: 'GPU' },
           runningMode: 'VIDEO',
-          minDetectionConfidence: 0.5,
+          minDetectionConfidence: FACE_DETECTION_CONFIDENCE,
         };
         try {
           detectorRef.current = await FaceDetector.createFromOptions(vision, options);
@@ -39,12 +39,14 @@ export function useFaceTracking(videoRef, enabled, clockRef) {
             const cropY = (video.videoHeight * scale - CANVAS_HEIGHT) / 2;
             const faces = detections.map(({ boundingBox }) => ({
               x: CANVAS_WIDTH - (boundingBox.originX + boundingBox.width / 2) * scale + cropX,
-              y: (boundingBox.originY + boundingBox.height * 0.42) * scale - cropY,
+              y: (boundingBox.originY + boundingBox.height * FACE_ANCHOR_VERTICAL_RATIO) * scale - cropY,
             }));
             const clock = clockRef.current;
-            if (clock.active && !targetRef.current && performance.now() - clock.startedAt >= 3000) {
+            const elapsed = clock.active ? (performance.now() - clock.startedAt) / 1000 : 0;
+            const sequence = resolveSequenceTimeline(elapsed)?.sequence;
+            if (clock.active && sequence === 'swing' && !targetRef.current) {
               targetRef.current = faces.length ? faces[Math.floor(Math.random() * faces.length)] : { x: 600, y: 230 };
-            } else if (targetRef.current && faces.length && clock.time < 7) {
+            } else if (sequence === 'swing' && targetRef.current && faces.length) {
               targetRef.current = faces.reduce((nearest, face) => {
                 const target = targetRef.current;
                 return Math.hypot(face.x - target.x, face.y - target.y) < Math.hypot(nearest.x - target.x, nearest.y - target.y) ? face : nearest;

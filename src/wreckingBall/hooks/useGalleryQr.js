@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
 import QRCode from 'qrcode';
-import { getPalette } from '../palette.js';
+import { getPalette } from '../../constants/palette.js';
+import { SEQUENCE_CONFIG } from '../../constants/index.js';
 
-const SIMULATED_UPLOAD_DELAY_MS = 1200;
 
 function createSessionValue() {
   return globalThis.crypto?.randomUUID?.()
@@ -27,7 +27,7 @@ export function useGalleryQr() {
           ok: true,
           status: 'received',
           sessionValue: createSessionValue(),
-        }), SIMULATED_UPLOAD_DELAY_MS);
+        }), SEQUENCE_CONFIG.galleryUpload.simulatedAcknowledgementDelayMs);
       });
       if (!uploadResponse.ok || uploadResponse.status !== 'received') {
         throw new Error('The gallery did not acknowledge the photos');
