@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { SEQUENCE_LENGTH } from '../constants.js';
 import { renderWreckingBallFrame } from '../renderFrame.js';
 
-export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targetRef, pairRef, clockRef, onTime }) {
+export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targetRef, impactTargetRef, pairRef, clockRef, onTime }) {
   useEffect(() => {
     if (!ready) return undefined;
     let frameId = 0;
@@ -13,6 +13,9 @@ export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targe
       if (clock.active) {
         seconds = (performance.now() - clock.startedAt) / 1000;
         clock.time = seconds;
+        if (seconds >= 7 && !impactTargetRef.current) {
+          impactTargetRef.current = targetRef.current ? { ...targetRef.current } : { x: 600, y: 230 };
+        }
         onTime(seconds);
         if (seconds >= SEQUENCE_LENGTH) {
           clock.active = false;
@@ -26,7 +29,7 @@ export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targe
         video: videoRef.current,
         assets: assetsRef.current,
         seconds,
-        target: targetRef.current,
+        target: seconds >= 7 ? impactTargetRef.current : targetRef.current,
         photoPair: pairRef.current,
       });
       frameId = requestAnimationFrame(frame);
@@ -34,5 +37,5 @@ export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targe
 
     frameId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(frameId);
-  }, [assetsRef, canvasRef, clockRef, onTime, pairRef, ready, targetRef, videoRef]);
+  }, [assetsRef, canvasRef, clockRef, impactTargetRef, onTime, pairRef, ready, targetRef, videoRef]);
 }

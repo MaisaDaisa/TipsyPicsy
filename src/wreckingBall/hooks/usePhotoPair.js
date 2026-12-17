@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
+import { drawCrackOverlay } from '../drawing.js';
 
-function capturePhoto(video) {
+function capturePhoto(video, impactPoint, cracksImage) {
   if (!video || video.readyState < 2 || !video.videoWidth) return '';
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
@@ -10,9 +11,12 @@ function capturePhoto(video) {
   const scale = Math.max(canvas.width / video.videoWidth, canvas.height / video.videoHeight);
   const width = video.videoWidth * scale;
   const height = video.videoHeight * scale;
+  context.save();
   context.translate(canvas.width, 0);
   context.scale(-1, 1);
   context.drawImage(video, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+  context.restore();
+  drawCrackOverlay(context, cracksImage, impactPoint);
   return canvas.toDataURL('image/jpeg', 0.94);
 }
 
@@ -34,7 +38,7 @@ export function usePhotoPair(videoRef) {
   const composePair = useCallback(async () => {
     const { breakdown, coverup } = photosRef.current;
     if (!breakdown || !coverup) return;
-    const overlay = await loadImage('/frames/overlay.png');
+    const overlay = await loadImage('/frames/overlay.svg');
     if (!overlay) return;
 
     const photos = await Promise.all([loadImage(breakdown), loadImage(coverup)]);
@@ -59,14 +63,14 @@ export function usePhotoPair(videoRef) {
     setPairUrl(canvas.toDataURL('image/jpeg', 0.94));
   }, []);
 
-  const captureAt = useCallback((seconds) => {
+  const captureAt = useCallback((seconds, impactPoint, cracksImage) => {
     if (seconds >= 10.5 && !capturedRef.current.breakdown) {
       capturedRef.current.breakdown = true;
-      photosRef.current.breakdown = capturePhoto(videoRef.current);
+      photosRef.current.breakdown = capturePhoto(videoRef.current, impactPoint, cracksImage);
     }
     if (seconds >= 16 && !capturedRef.current.coverup) {
       capturedRef.current.coverup = true;
-      photosRef.current.coverup = capturePhoto(videoRef.current);
+      photosRef.current.coverup = capturePhoto(videoRef.current, impactPoint, cracksImage);
       void composePair();
     }
   }, [composePair, videoRef]);

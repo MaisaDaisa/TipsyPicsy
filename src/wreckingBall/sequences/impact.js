@@ -1,5 +1,5 @@
 import { ROAST_REVEAL_PROGRESS } from '../constants.js';
-import { clamp, drawAsset, drawBall, drawCameraFrame, drawRoast } from '../drawing.js';
+import { clamp, drawAsset, drawBall, drawCameraFrame, drawCrackOverlay, drawRoast } from '../drawing.js';
 
 function drawFragments(context, assets, secondsSinceHit, target, direction) {
   if (secondsSinceHit < 0.08 || secondsSinceHit >= 0.88) return;
@@ -32,7 +32,7 @@ export function drawImpactSequence(context, video, assets, seconds, target, dire
   context.beginPath();
   context.arc(target.x, target.y, 12 + clamp(secondsSinceHit / 0.24) * 1400, 0, Math.PI * 2);
   context.clip();
-  drawAsset(context, assets, 'cracks', target.x, target.y - 117, 1200, 800, 0, 0.85);
+  drawCrackOverlay(context, assets.cracks, target);
   context.restore();
 
   if (secondsSinceHit < 0.12) {

@@ -32,6 +32,15 @@ export function drawCameraFrame(context, video) {
   context.restore();
 }
 
+export function drawCrackOverlay(context, cracksImage, impactPoint, opacity = 0.85) {
+  if (!cracksImage || !impactPoint) return;
+  context.save();
+  context.globalAlpha = opacity;
+  context.translate(impactPoint.x - CANVAS_WIDTH / 2, impactPoint.y - CANVAS_HEIGHT / 2);
+  context.drawImage(cracksImage, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  context.restore();
+}
+
 export function drawBall(context, assets, x, y, width, rotation) {
   const image = assets.ball;
   if (!image) return;

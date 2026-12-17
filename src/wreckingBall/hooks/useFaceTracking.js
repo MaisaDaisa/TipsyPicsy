@@ -44,7 +44,7 @@ export function useFaceTracking(videoRef, enabled, clockRef) {
             const clock = clockRef.current;
             if (clock.active && !targetRef.current && performance.now() - clock.startedAt >= 3000) {
               targetRef.current = faces.length ? faces[Math.floor(Math.random() * faces.length)] : { x: 600, y: 230 };
-            } else if (targetRef.current && faces.length) {
+            } else if (targetRef.current && faces.length && clock.time < 7) {
               targetRef.current = faces.reduce((nearest, face) => {
                 const target = targetRef.current;
                 return Math.hypot(face.x - target.x, face.y - target.y) < Math.hypot(nearest.x - target.x, nearest.y - target.y) ? face : nearest;
