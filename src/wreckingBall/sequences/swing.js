@@ -56,11 +56,13 @@ export function drawSwingSequence(
     breathalyzerValue = 0,
 ) {
     const timing = SEQUENCE_CONFIG.swing;
-    const progress = timeline.progress;
-    const turnCueProgress = clamp(timing.turnCueDuration / timing.duration);
-    const cueProgress = [turnCueProgress, ...timing.cueProgress];
+    const swingProgress = clamp(
+        (timeline.elapsed - timing.turnCueDuration) / timing.motionDuration,
+    );
     const turnCueFade =
-        turnCueProgress > 0 ? 1 - smooth(progress / turnCueProgress) : 0;
+        timing.turnCueDuration > 0
+            ? 1 - smooth(clamp(timeline.elapsed / timing.turnCueDuration))
+            : 0;
     drawCameraFrame(
         context,
         video,
@@ -70,14 +72,14 @@ export function drawSwingSequence(
     );
     const swingAt = (position) =>
         getSwingPosition(position, target, direction, timing);
-    const [ballX, ballY, ballWidth, angle] = swingAt(progress);
+    const [ballX, ballY, ballWidth, angle] = swingAt(swingProgress);
 
     for (let line = 0; line < 2; line += 1) {
         context.beginPath();
         for (let point = 0; point < 12; point += 1) {
             const trailProgress = Math.max(
                 0,
-                progress - (12 - point) * timing.trailStepProgress,
+                swingProgress - (12 - point) * timing.trailStepProgress,
             );
             const [x, y] = swingAt(trailProgress);
             context.lineTo(x, y + 36 * line - 22);
@@ -90,9 +92,40 @@ export function drawSwingSequence(
     }
 
     drawBall(context, assets, ballX, ballY, ballWidth, angle);
-    const cueIndex = cueProgress.findIndex((threshold) => progress < threshold);
-    const cue = ['turn', 'eeny', 'meeny', 'miney'][
-        cueIndex === -1 ? cueProgress.length : cueIndex
-    ];
-    drawAsset(context, assets, cue, 600, 647, 620, 0, cue === 'meeny' ? 4 : -4);
+    const elapsed = timeline.elapsed;
+    const gap = timing.labelGapDuration;
+    const cueDuration = timing.cueDuration;
+    const firstCueStart = timing.turnCueDuration + gap;
+    const secondCueStart = firstCueStart + cueDuration + gap;
+    const finalCueStart = secondCueStart + cueDuration + gap;
+    let cue = null;
+
+    if (elapsed < timing.turnCueDuration) {
+        cue = 'turn';
+    } else if (
+        elapsed >= firstCueStart &&
+        elapsed < firstCueStart + cueDuration
+    ) {
+        cue = 'eeny';
+    } else if (
+        elapsed >= secondCueStart &&
+        elapsed < secondCueStart + cueDuration
+    ) {
+        cue = 'meeny';
+    } else if (elapsed >= finalCueStart && elapsed < timing.duration - gap) {
+        cue = 'miney';
+    }
+
+    if (cue) {
+        drawAsset(
+            context,
+            assets,
+            cue,
+            600,
+            647,
+            620,
+            0,
+            cue === 'meeny' ? 4 : -4,
+        );
+    }
 }

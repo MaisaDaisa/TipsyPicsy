@@ -22,8 +22,6 @@ export function CameraStage({
     pairUrl,
     photoPreview,
     sessionComplete,
-    sequenceTransitionFrame,
-    clearSequenceTransition,
     onStart,
     onRestart,
 }) {
@@ -125,8 +123,6 @@ export function CameraStage({
                 stageIndex: CAMERA_STAGE.SESSION,
                 canvasRef,
                 sessionComplete,
-                sequenceTransitionFrame,
-                onSequenceTransitionComplete: clearSequenceTransition,
             },
         },
         {

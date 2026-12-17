@@ -1,3 +1,8 @@
+const SWING_TURN_CUE_DURATION = 2;
+const SWING_MOTION_DURATION = 4;
+const SWING_LABEL_GAP_DURATION = 0.2;
+const SWING_CUE_DURATION = 0.8;
+
 export const SEQUENCE_CONFIG = {
     inactivity: {
         durationMs: 30_000,
@@ -8,10 +13,6 @@ export const SEQUENCE_CONFIG = {
             enterOffset: 18,
             exitOffset: -12,
             ease: [0.16, 1, 0.3, 1],
-        },
-        sequence: {
-            duration: 0.28,
-            ease: 'easeOut',
         },
         landingBall: {
             enterDuration: 0.9,
@@ -49,12 +50,14 @@ export const SEQUENCE_CONFIG = {
         cueStartProgress: 0.45 / 3,
     },
     swing: {
-        duration: 4,
-        turnCueDuration: 0.8,
+        duration: SWING_TURN_CUE_DURATION + SWING_MOTION_DURATION,
+        turnCueDuration: SWING_TURN_CUE_DURATION,
+        motionDuration: SWING_MOTION_DURATION,
+        labelGapDuration: SWING_LABEL_GAP_DURATION,
+        cueDuration: SWING_CUE_DURATION,
         turningPointProgress: 0.79,
-        entryProgress: 0.64 / 4,
-        trailStepProgress: 0.013 / 4,
-        cueProgress: [0.4, 0.6],
+        entryProgress: 0.64 / SWING_MOTION_DURATION,
+        trailStepProgress: 0.013 / SWING_MOTION_DURATION,
     },
     impact: {
         duration: 5,

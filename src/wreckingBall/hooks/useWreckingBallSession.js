@@ -30,24 +30,22 @@ export function useWreckingBallSession() {
         setSessionStarted(false);
     }, [pairUrl, sessionStarted]);
 
-    const { sequenceTransitionFrame, clearSequenceTransition } =
-        useCanvasSequence({
-            active: sessionStarted,
-            ready: assets.ready,
-            canvasRef,
-            videoRef,
-            assetsRef: assets.assetsRef,
-            targetRef,
-            impactTargetRef,
-            clockRef,
-            breathalyzerValueRef,
-            onTime: captureAt,
-        });
+    useCanvasSequence({
+        active: sessionStarted,
+        ready: assets.ready,
+        canvasRef,
+        videoRef,
+        assetsRef: assets.assetsRef,
+        targetRef,
+        impactTargetRef,
+        clockRef,
+        breathalyzerValueRef,
+        onTime: captureAt,
+    });
 
     const startSequence = useCallback(async () => {
         if (clockRef.current.active || !assets.ready) return false;
         if (!(await startCamera())) return false;
-        clearSequenceTransition();
         reset();
         targetRef.current = null;
         impactTargetRef.current = null;
@@ -59,17 +57,16 @@ export function useWreckingBallSession() {
             time: 0,
         };
         return true;
-    }, [assets.ready, clearSequenceTransition, reset, startCamera, targetRef]);
+    }, [assets.ready, reset, startCamera, targetRef]);
 
     const restartSession = useCallback(() => {
-        clearSequenceTransition();
         reset();
         targetRef.current = null;
         impactTargetRef.current = null;
         clockRef.current = { active: false, startedAt: 0, time: -1 };
         setSessionComplete(false);
         setSessionStarted(false);
-    }, [clearSequenceTransition, reset, targetRef]);
+    }, [reset, targetRef]);
 
     return {
         canvasRef,
@@ -83,8 +80,6 @@ export function useWreckingBallSession() {
         photoPreview,
         sessionStarted,
         sessionComplete,
-        sequenceTransitionFrame,
-        clearSequenceTransition,
         startSequence,
         restartSession,
     };

@@ -88,8 +88,6 @@ export function CanvasSessionStage({
     pairUrl,
     sessionComplete,
     isSaving,
-    sequenceTransitionFrame,
-    onSequenceTransitionComplete,
     onRestart,
     onSave,
 }) {
@@ -130,26 +128,6 @@ export function CanvasSessionStage({
                         delay: SEQUENCE_CONFIG.transitions.resultPreview.delay,
                         ease: [0.22, 1, 0.36, 1],
                     }}
-                />
-            )}
-            {stageIndex === CAMERA_STAGE.SESSION && sequenceTransitionFrame && (
-                <motion.img
-                    key={sequenceTransitionFrame.id}
-                    className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill"
-                    src={sequenceTransitionFrame.src}
-                    alt=""
-                    aria-hidden="true"
-                    initial={{ opacity: 1 }}
-                    animate={{ opacity: 0 }}
-                    transition={{
-                        duration: SEQUENCE_CONFIG.transitions.sequence.duration,
-                        ease: SEQUENCE_CONFIG.transitions.sequence.ease,
-                    }}
-                    onAnimationComplete={() =>
-                        onSequenceTransitionComplete?.(
-                            sequenceTransitionFrame.id,
-                        )
-                    }
                 />
             )}
             <StageOverlay
