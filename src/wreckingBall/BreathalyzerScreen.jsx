@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../constants/index.js';
 import { drawIdleSequence } from './sequences/idle.js';
+import { useStageContext } from './StageContext.jsx';
 
 export function BreathalyzerScreen({
     assetsReady,
@@ -9,6 +10,13 @@ export function BreathalyzerScreen({
     onStart,
 }) {
     const animationCanvasRef = useRef(null);
+    const { next } = useStageContext();
+
+    const startTest = async () => {
+        if (await onStart()) {
+            next();
+        }
+    };
 
     useEffect(() => {
         if (!assetsReady) return undefined;
@@ -26,10 +34,10 @@ export function BreathalyzerScreen({
     }, [assetsReady, assetsRef]);
 
     return (
-        <div className="w-full animate-breathalyzer-enter motion-reduce:animate-none">
+        <div className="animate-breathalyzer-enter w-full motion-reduce:animate-none">
             <button
                 className="relative block aspect-3/2 w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-300 overflow-hidden border-0 bg-ink p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
-                onClick={onStart}
+                onClick={startTest}
                 disabled={!assetsReady}
                 aria-label="Start the breathalyzer test"
             >

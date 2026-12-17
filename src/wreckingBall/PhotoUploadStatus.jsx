@@ -1,4 +1,21 @@
-export function PhotoUploadStatus({ photos }) {
+import { useEffect } from 'react';
+import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
+
+export function PhotoUploadStatus({ photos, result, error }) {
+    const { index, next, previous } = useStageContext();
+
+    useEffect(() => {
+        if (index !== CAMERA_STAGE.PHOTO_UPLOAD) {
+            return;
+        }
+
+        if (result) {
+            next();
+        } else if (error) {
+            previous();
+        }
+    }, [error, index, next, previous, result]);
+
     return (
         <section
             className="flex aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] flex-col overflow-hidden bg-ink px-[clamp(16px,3.2vw,38px)] py-[clamp(14px,2.5vw,30px)] text-brand-yellow max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"

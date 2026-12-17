@@ -1,6 +1,14 @@
 import { Button } from '../components/Button';
+import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
 
 export function QrResultScreen({ qrCode, onDone }) {
+    const { choose } = useStageContext();
+
+    const finish = () => {
+        onDone();
+        choose(CAMERA_STAGE.LANDING);
+    };
+
     return (
         <section
             className="flex aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] flex-col items-center overflow-hidden bg-ink px-[clamp(16px,3.2vw,38px)] py-[clamp(14px,2.5vw,30px)] text-brand-yellow max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
@@ -14,7 +22,7 @@ export function QrResultScreen({ qrCode, onDone }) {
                 />
                 <Button
                     className="text-[clamp(13px,1.8vw,20px)]"
-                    onClick={onDone}
+                    onClick={finish}
                 >
                     Done
                 </Button>

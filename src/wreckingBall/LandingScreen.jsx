@@ -1,9 +1,26 @@
-export function LandingScreen({ cameraError, gestureError }) {
+import { useCallback } from 'react';
+import { usePeaceSignDetection } from './hooks/usePeaceSignDetection.js';
+import { useStageContext } from './StageContext.jsx';
+
+export function LandingScreen({
+    cameraError,
+    assetsReady,
+    videoRef,
+    startCamera,
+}) {
+    const { next } = useStageContext();
+    const onPeaceSign = useCallback(() => next(), [next]);
+    const { error: gestureError } = usePeaceSignDetection({
+        enabled: assetsReady,
+        videoRef,
+        startCamera,
+        onPeaceSign,
+    });
     const error = cameraError || gestureError;
 
     return (
         <section
-            className="relative mx-auto aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] animate-landing-enter overflow-hidden bg-ink text-brand-yellow motion-reduce:animate-none max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
+            className="animate-landing-enter relative mx-auto aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink text-brand-yellow motion-reduce:animate-none max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
             aria-label="Peace sign gesture start"
         >
             <img
@@ -11,15 +28,15 @@ export function LandingScreen({ cameraError, gestureError }) {
                 src="/art/redberry.svg"
                 alt="Redberry"
             />
-            <div className="absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2 animate-ball-enter motion-reduce:animate-none">
+            <div className="animate-ball-enter absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2 motion-reduce:animate-none">
                 <img
-                    className="h-full w-full animate-ball-swing object-contain motion-reduce:animate-none"
+                    className="animate-ball-swing h-full w-full object-contain motion-reduce:animate-none"
                     src="/art/ball.png"
                     alt=""
                     aria-hidden="true"
                 />
             </div>
-            <div className="absolute bottom-[21%] left-1/2 flex w-[80%] -translate-x-1/2 -rotate-3 animate-cue-enter items-center justify-center gap-[2%] bg-brand-yellow px-[2%] py-[1.2%] text-center font-display text-[clamp(18px,3.8vw,56px)] leading-none whitespace-nowrap text-ink motion-reduce:animate-none">
+            <div className="animate-cue-enter absolute bottom-[21%] left-1/2 flex w-[80%] -translate-x-1/2 -rotate-3 items-center justify-center gap-[2%] bg-brand-yellow px-[2%] py-[1.2%] text-center font-display text-[clamp(18px,3.8vw,56px)] leading-none whitespace-nowrap text-ink motion-reduce:animate-none">
                 <img
                     className="block h-[1.05em] w-[0.9em] shrink-0"
                     src="/art/peace-sign.svg"

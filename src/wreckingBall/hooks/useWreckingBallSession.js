@@ -37,8 +37,8 @@ export function useWreckingBallSession() {
     });
 
     const startSequence = useCallback(async () => {
-        if (clockRef.current.active || !assets.ready) return;
-        if (!(await startCamera())) return;
+        if (clockRef.current.active || !assets.ready) return false;
+        if (!(await startCamera())) return false;
         reset();
         targetRef.current = null;
         impactTargetRef.current = null;
@@ -49,6 +49,7 @@ export function useWreckingBallSession() {
             startedAt: performance.now(),
             time: 0,
         };
+        return true;
     }, [assets.ready, reset, startCamera, targetRef]);
 
     const restartSession = useCallback(() => {
