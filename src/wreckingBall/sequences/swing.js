@@ -1,4 +1,5 @@
 import { clamp, drawAsset, drawBall, drawCameraFrame, mix, smooth } from '../drawing.js';
+import { colorWithAlpha } from '../palette.js';
 
 function getSwingPosition(seconds, target, direction) {
   const pivot = [600, -536];
@@ -37,7 +38,7 @@ export function drawSwingSequence(context, video, assets, seconds, target, direc
       context.lineTo(x, y + 36 * line - 22);
     }
     context.lineWidth = line ? 3 : 5;
-    context.strokeStyle = line ? 'rgba(255,255,255,.7)' : 'rgba(248,230,85,.73)';
+    context.strokeStyle = line ? colorWithAlpha('paper', 0.7) : colorWithAlpha('brandYellow', 0.73);
     context.stroke();
   }
 

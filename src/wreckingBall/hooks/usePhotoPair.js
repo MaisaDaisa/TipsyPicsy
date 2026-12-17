@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { getPalette } from '../palette.js';
 
 const BREAKDOWN_CAPTURE_TIME = 7;
 
@@ -47,7 +48,7 @@ export function usePhotoPair(videoRef) {
     canvas.height = 1920;
     const context = canvas.getContext('2d');
     if (!context) return;
-    context.fillStyle = '#000';
+    context.fillStyle = getPalette().ink;
     context.fillRect(0, 0, canvas.width, canvas.height);
     const slots = [[60, 265, 960, 640], [60, 1020, 960, 640]];
     photos.forEach((image, index) => {

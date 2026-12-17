@@ -1,8 +1,8 @@
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from './constants.js';
 import { drawAsset } from './drawing.js';
+import { getPalette } from './palette.js';
 import { drawBlowSequence } from './sequences/blow.js';
 import { drawCountdownSequence } from './sequences/countdown.js';
-import { drawIdleSequence } from './sequences/idle.js';
 import { drawImpactSequence } from './sequences/impact.js';
 import { drawPhotoPairSequence } from './sequences/photoPair.js';
 import { drawPortraitSequence } from './sequences/portrait.js';
@@ -11,13 +11,10 @@ import { drawSwingSequence } from './sequences/swing.js';
 export function renderWreckingBallFrame({ canvas, video, assets, seconds, target, photoPair }) {
   const context = canvas?.getContext('2d');
   if (!context) return;
-  context.fillStyle = '#000';
+  context.fillStyle = getPalette().ink;
   context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-  if (seconds < 0) {
-    drawIdleSequence(context, assets);
-    return;
-  }
+  if (seconds < 0) return;
 
   const selectedTarget = target || { x: 600, y: 240 };
   const direction = selectedTarget.x > 600 ? -1 : 1;

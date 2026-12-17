@@ -1,5 +1,6 @@
 import { ROAST_REVEAL_PROGRESS } from '../constants.js';
 import { clamp, drawAsset, drawBall, drawCameraFrame, drawCrackOverlay, drawRoast } from '../drawing.js';
+import { colorWithAlpha } from '../palette.js';
 
 function drawFragments(context, assets, secondsSinceHit, target, direction) {
   if (secondsSinceHit < 0.08 || secondsSinceHit >= 0.88) return;
@@ -18,7 +19,7 @@ function drawImpactMark(context, assets, secondsSinceHit, target) {
   context.beginPath();
   context.arc(target.x, target.y, 8 + secondsSinceHit * 570, 0, Math.PI * 2);
   context.lineWidth = 9 * (1 - secondsSinceHit / 0.36);
-  context.strokeStyle = 'rgba(255,255,255,.8)';
+  context.strokeStyle = colorWithAlpha('paper', 0.8);
   context.stroke();
 }
 

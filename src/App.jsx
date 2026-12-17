@@ -8,9 +8,11 @@ export default function App() {
     <CameraStage
       canvasRef={session.canvasRef}
       videoRef={session.videoRef}
+      assetsRef={session.assetsRef}
       assetsReady={session.assetsReady}
       cameraError={session.cameraError}
       pairUrl={session.pairUrl}
+      sessionStarted={session.sessionStarted}
       sessionComplete={session.sessionComplete}
       onStart={session.startSequence}
       onRestart={session.restartSession}

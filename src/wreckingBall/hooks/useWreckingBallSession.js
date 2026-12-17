@@ -9,6 +9,7 @@ export function useWreckingBallSession() {
   const canvasRef = useRef(null);
   const clockRef = useRef({ active: false, startedAt: 0, time: -1 });
   const impactTargetRef = useRef(null);
+  const [sessionStarted, setSessionStarted] = useState(false);
   const [sessionComplete, setSessionComplete] = useState(false);
   const camera = useCamera();
   const assets = useMotionAssets();
@@ -18,6 +19,7 @@ export function useWreckingBallSession() {
   const completeSequence = useCallback(() => setSessionComplete(true), []);
 
   useCanvasSequence({
+    active: sessionStarted,
     ready: assets.ready,
     canvasRef,
     videoRef: camera.videoRef,
@@ -37,6 +39,7 @@ export function useWreckingBallSession() {
     targetRef.current = null;
     impactTargetRef.current = null;
     setSessionComplete(false);
+    setSessionStarted(true);
     clockRef.current = { active: true, startedAt: performance.now(), time: 0 };
   }, [assets.ready, camera.startCamera, photos.reset, targetRef]);
 
@@ -46,14 +49,17 @@ export function useWreckingBallSession() {
     impactTargetRef.current = null;
     clockRef.current = { active: false, startedAt: 0, time: -1 };
     setSessionComplete(false);
+    setSessionStarted(false);
   }, [photos.reset, targetRef]);
 
   return {
     canvasRef,
     videoRef: camera.videoRef,
+    assetsRef: assets.assetsRef,
     cameraError: camera.error,
     assetsReady: assets.ready,
     pairUrl: photos.pairUrl,
+    sessionStarted,
     sessionComplete,
     startSequence,
     restartSession,
