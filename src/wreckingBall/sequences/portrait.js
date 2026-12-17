@@ -1,6 +1,5 @@
-import { drawAsset, drawCameraFrame } from '../drawing.js';
+import { drawCameraFrame } from '../drawing.js';
 
-export function drawPortraitSequence(context, video, assets) {
+export function drawPortraitSequence(context, video) {
     drawCameraFrame(context, video);
-    drawAsset(context, assets, 'pose', 600, 400, 1200, 800);
 }

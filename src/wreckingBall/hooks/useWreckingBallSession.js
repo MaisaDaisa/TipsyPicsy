@@ -63,6 +63,7 @@ export function useWreckingBallSession() {
     return {
         canvasRef,
         videoRef,
+        startCamera,
         assetsRef: assets.assetsRef,
         breathalyzerValueRef,
         cameraError: camera.error,

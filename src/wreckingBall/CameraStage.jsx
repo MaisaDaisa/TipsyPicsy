@@ -1,7 +1,10 @@
+import { useCallback, useEffect, useState } from 'react';
 import { QrResultScreen } from './QrResultScreen.jsx';
 import { useGalleryQr } from './hooks/useGalleryQr.js';
-import { IdleScreen } from './IdleScreen.jsx';
+import { LandingScreen } from './LandingScreen.jsx';
+import { BreathalyzerScreen } from './BreathalyzerScreen.jsx';
 import { PhotoUploadStatus } from './PhotoUploadStatus.jsx';
+import { usePeaceSignDetection } from './hooks/usePeaceSignDetection.js';
 import { RotateCcw, Save } from 'lucide-react';
 
 const resultActionClass =
@@ -12,6 +15,7 @@ export function CameraStage({
     videoRef,
     assetsRef,
     breathalyzerValueRef,
+    startCamera,
     assetsReady,
     cameraError,
     pairUrl,
@@ -22,6 +26,9 @@ export function CameraStage({
     onRestart,
 }) {
     const galleryQr = useGalleryQr();
+    const [breathalyzerScreenVisible, setBreathalyzerScreenVisible] =
+        useState(false);
+    const clearGalleryQr = galleryQr.clear;
 
     const startSequence = () => {
         galleryQr.clear();
@@ -46,16 +53,60 @@ export function CameraStage({
         onStart();
     };
 
+    const returnToLanding = useCallback(() => {
+        clearGalleryQr();
+        setBreathalyzerScreenVisible(false);
+        onRestart();
+    }, [clearGalleryQr, onRestart]);
+
+    const { error: gestureError } = usePeaceSignDetection({
+        enabled:
+            assetsReady &&
+            !breathalyzerScreenVisible &&
+            !sessionStarted &&
+            !galleryQr.result,
+        videoRef,
+        startCamera,
+        onPeaceSign: () => setBreathalyzerScreenVisible(true),
+    });
+
+    useEffect(() => {
+        if (!breathalyzerScreenVisible && !sessionStarted) {
+            return undefined;
+        }
+
+        let inactivityTimeout;
+        const resetInactivityTimeout = () => {
+            window.clearTimeout(inactivityTimeout);
+            inactivityTimeout = window.setTimeout(returnToLanding, 30_000);
+        };
+
+        resetInactivityTimeout();
+        window.addEventListener('pointerdown', resetInactivityTimeout);
+        window.addEventListener('keydown', resetInactivityTimeout);
+
+        return () => {
+            window.clearTimeout(inactivityTimeout);
+            window.removeEventListener('pointerdown', resetInactivityTimeout);
+            window.removeEventListener('keydown', resetInactivityTimeout);
+        };
+    }, [
+        galleryQr.isGenerating,
+        galleryQr.result,
+        breathalyzerScreenVisible,
+        returnToLanding,
+        sessionComplete,
+        sessionStarted,
+    ]);
+
     const savePhotoPair = () => galleryQr.createQr(pairUrl);
 
     const restartSession = () => {
-        galleryQr.clear();
-        onRestart();
+        returnToLanding();
     };
 
     const finishQr = () => {
-        galleryQr.clear();
-        onRestart();
+        returnToLanding();
     };
 
     return (
@@ -74,12 +125,19 @@ export function CameraStage({
             ) : (
                 <>
                     {!sessionStarted ? (
-                        <IdleScreen
-                            assetsReady={assetsReady}
-                            assetsRef={assetsRef}
-                            cameraError={cameraError}
-                            onStart={startSequence}
-                        />
+                        breathalyzerScreenVisible ? (
+                            <BreathalyzerScreen
+                                assetsReady={assetsReady}
+                                assetsRef={assetsRef}
+                                cameraError={cameraError}
+                                onStart={startSequence}
+                            />
+                        ) : (
+                            <LandingScreen
+                                cameraError={cameraError}
+                                gestureError={gestureError}
+                            />
+                        )
                     ) : sessionComplete ? (
                         galleryQr.isGenerating ? (
                             <PhotoUploadStatus photos={photoPreview} />

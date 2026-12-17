@@ -51,6 +51,9 @@ export const SEQUENCE_CONFIG = {
     portrait: {
         duration: 1,
     },
+    poseLabel: {
+        duration: 3,
+    },
     countdown: {
         duration: 3,
         count: 3,

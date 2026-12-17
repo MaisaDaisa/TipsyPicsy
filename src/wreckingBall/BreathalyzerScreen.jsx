@@ -2,7 +2,12 @@ import { useEffect, useRef } from 'react';
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../constants/index.js';
 import { drawIdleSequence } from './sequences/idle.js';
 
-export function IdleScreen({ assetsReady, assetsRef, cameraError, onStart }) {
+export function BreathalyzerScreen({
+    assetsReady,
+    assetsRef,
+    cameraError,
+    onStart,
+}) {
     const animationCanvasRef = useRef(null);
 
     useEffect(() => {
@@ -21,12 +26,12 @@ export function IdleScreen({ assetsReady, assetsRef, cameraError, onStart }) {
     }, [assetsReady, assetsRef]);
 
     return (
-        <div className="w-full">
+        <div className="w-full animate-breathalyzer-enter motion-reduce:animate-none">
             <button
                 className="relative block aspect-3/2 w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-300 overflow-hidden border-0 bg-ink p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
                 onClick={onStart}
                 disabled={!assetsReady}
-                aria-label="Start the Wrecking Ball camera sequence"
+                aria-label="Start the breathalyzer test"
             >
                 <img
                     className="absolute inset-0 block h-full w-full object-cover object-top"

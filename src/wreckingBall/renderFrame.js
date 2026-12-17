@@ -5,6 +5,7 @@ import { drawCountdownSequence } from './sequences/countdown.js';
 import { drawImpactSequence } from './sequences/impact.js';
 import { drawPhotoPairSequence } from './sequences/photoPair.js';
 import { drawPortraitSequence } from './sequences/portrait.js';
+import { drawPoseLabelSequence } from './sequences/poseLabel.js';
 import { drawSwingSequence } from './sequences/swing.js';
 
 export function renderWreckingBallFrame({
@@ -47,7 +48,9 @@ export function renderWreckingBallFrame({
             direction,
         );
     } else if (sequence === 'portrait') {
-        drawPortraitSequence(context, video, assets);
+        drawPortraitSequence(context, video);
+    } else if (sequence === 'poseLabel') {
+        drawPoseLabelSequence(context, video, assets);
     } else if (sequence === 'countdown') {
         drawCountdownSequence(context, video, assets, timeline);
     } else {

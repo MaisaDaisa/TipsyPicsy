@@ -10,6 +10,7 @@ export default function App() {
             videoRef={session.videoRef}
             assetsRef={session.assetsRef}
             breathalyzerValueRef={session.breathalyzerValueRef}
+            startCamera={session.startCamera}
             assetsReady={session.assetsReady}
             cameraError={session.cameraError}
             pairUrl={session.pairUrl}

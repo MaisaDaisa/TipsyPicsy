@@ -3,33 +3,45 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export function useCamera() {
     const videoRef = useRef(null);
     const streamRef = useRef(null);
+    const startPromiseRef = useRef(null);
     const [started, setStarted] = useState(false);
     const [error, setError] = useState('');
 
-    const startCamera = useCallback(async () => {
+    const startCamera = useCallback(() => {
         setError('');
-        try {
-            if (!streamRef.current?.active) {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    audio: false,
-                    video: {
-                        facingMode: 'user',
-                        width: { ideal: 1280 },
-                        height: { ideal: 720 },
-                    },
-                });
-                streamRef.current = stream;
-                videoRef.current.srcObject = stream;
+        if (startPromiseRef.current) return startPromiseRef.current;
+
+        const startPromise = Promise.resolve().then(async () => {
+            try {
+                if (!streamRef.current?.active) {
+                    streamRef.current =
+                        await navigator.mediaDevices.getUserMedia({
+                            audio: false,
+                            video: {
+                                facingMode: 'user',
+                                width: { ideal: 1280 },
+                                height: { ideal: 720 },
+                            },
+                        });
+                }
+                videoRef.current.srcObject = streamRef.current;
                 await videoRef.current.play();
+                setStarted(true);
+                return true;
+            } catch {
+                setError(
+                    'Allow camera access to enable the peace sign gesture, then reload the page.',
+                );
+                return false;
+            } finally {
+                if (startPromiseRef.current === startPromise) {
+                    startPromiseRef.current = null;
+                }
             }
-            setStarted(true);
-            return true;
-        } catch {
-            setError(
-                'Camera access is needed to start. Please allow camera access and tap again.',
-            );
-            return false;
-        }
+        });
+
+        startPromiseRef.current = startPromise;
+        return startPromise;
     }, []);
 
     useEffect(
