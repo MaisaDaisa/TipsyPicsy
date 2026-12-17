@@ -2,13 +2,15 @@ const SWING_TURN_CUE_DURATION = 2;
 const SWING_MOTION_DURATION = 4;
 const SWING_LABEL_GAP_DURATION = 0.2;
 const SWING_CUE_DURATION = 0.8;
-const BLOW_CAMERA_ENTRANCE_DURATION = 1;
-const BLOW_RESULT_DELAY = 1;
-const BLOW_RESULT_LEAD_DURATION = 0.2;
+const BLOW_RESULT_DELAY = 0;
+const BLOW_LABEL_DELAY = 0.5;
 const BLOW_FILTER_DURATION = 5;
-const BLOW_LABEL_DURATION = BLOW_FILTER_DURATION - 0.5;
-const BLOW_FILTER_COOLDOWN_DURATION = 0.5;
-const BLOW_MY_TURN_DELAY = 1;
+const BLOW_FILTER_RAMP_DURATION = 0.35;
+const BLOW_LABEL_END_GAP = 0.5;
+const BLOW_LABEL_DURATION =
+    BLOW_FILTER_DURATION - BLOW_LABEL_DELAY - BLOW_LABEL_END_GAP;
+const BLOW_FILTER_COOLDOWN_DURATION = 0.7;
+const BLOW_MY_TURN_DELAY = 0.5;
 
 export const SEQUENCE_CONFIG = {
     inactivity: {
@@ -53,16 +55,15 @@ export const SEQUENCE_CONFIG = {
     },
     blow: {
         duration:
-            BLOW_CAMERA_ENTRANCE_DURATION +
             BLOW_RESULT_DELAY +
-            BLOW_RESULT_LEAD_DURATION +
             BLOW_FILTER_DURATION +
             BLOW_FILTER_COOLDOWN_DURATION +
             BLOW_MY_TURN_DELAY,
-        cameraEntranceDuration: BLOW_CAMERA_ENTRANCE_DURATION,
         resultDelay: BLOW_RESULT_DELAY,
-        resultLeadDuration: BLOW_RESULT_LEAD_DURATION,
+        labelDelay: BLOW_LABEL_DELAY,
         filterDuration: BLOW_FILTER_DURATION,
+        filterRampDuration: BLOW_FILTER_RAMP_DURATION,
+        labelEndGap: BLOW_LABEL_END_GAP,
         labelDuration: BLOW_LABEL_DURATION,
         filterCooldownDuration: BLOW_FILTER_COOLDOWN_DURATION,
         myTurnDelay: BLOW_MY_TURN_DELAY,
@@ -107,6 +108,9 @@ export const SEQUENCE_CONFIG = {
         youPulseAngleRadians: Math.PI,
         roastStarts: [0.42, 1.22, 2.18],
         roastDuration: 0.66,
+    },
+    postBreak: {
+        duration: 1,
     },
     portrait: {
         duration: 1,

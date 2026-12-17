@@ -16,7 +16,7 @@ The physical breathalyzer is not connected yet. Clicking the screen opens a temp
 
 After a value is entered, the live camera sequence begins. During the swing, MediaPipe's face detector chooses a detected face at random, follows the nearest face as it moves, and freezes the impact point when the impact starts. If no face is available, the animation uses a fallback point near the center of the frame.
 
-The camera fades in over one second, then waits one second before showing the sensor-range label and starting the filter animation. The filter animates for four seconds; the label stays visible for 3.5 seconds. The filter fades back to normal over one second, then waits two seconds before “My turn” appears. The ball waits for that two-second cue to finish before swinging. It then shows the Eeny, Meeny, Miney, and “You” cues before the impact. The crack and debris are rendered on the live canvas at the selected impact point.
+The camera appears at full opacity with the five-second filter starting immediately. The effect reaches full strength with a fast 0.35-second ease-out ramp. The sensor-range label appears 0.5 seconds after the filter starts and disappears 0.5 seconds before it ends. The filter fades back to normal over its configured cooldown, then waits 0.5 seconds before “My turn” appears. The ball waits for that two-second cue to finish before swinging. It then shows the Eeny, Meeny, Miney, and “You” cues before the impact. The cracked frame holds for one second after the impact before the portrait sequence begins. The crack and debris are rendered on the live canvas at the selected impact point.
 
 **Testing note:** Face selection has only been tried with one participant. Selection and tracking with multiple people still need to be tested.
 

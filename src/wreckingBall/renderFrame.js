@@ -48,6 +48,16 @@ export function renderWreckingBallFrame({
             direction,
             breathalyzerValue,
         );
+    } else if (sequence === 'postBreak') {
+        drawImpactSequence(
+            context,
+            video,
+            assets,
+            { ...timeline, progress: 1 },
+            selectedTarget,
+            direction,
+            breathalyzerValue,
+        );
     } else if (sequence === 'portrait') {
         drawPortraitSequence(context, video, timeline, breathalyzerValue);
     } else if (sequence === 'poseLabel') {
