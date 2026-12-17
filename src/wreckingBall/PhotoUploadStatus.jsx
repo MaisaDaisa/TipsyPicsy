@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SEQUENCE_CONFIG } from '../constants/index.js';
 import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
 
 export function PhotoUploadStatus({ photos, result, error }) {
@@ -53,7 +54,14 @@ export function PhotoUploadStatus({ photos, result, error }) {
                 </figure>
             </div>
             <p className="mt-auto mb-[3.5%] text-center text-[clamp(16px,2.7vw,34px)] font-extrabold">
-                Getting your photos ready...
+                Getting your photos ready
+                <span
+                    className="loading-dots"
+                    style={{
+                        '--loading-dots-cycle-duration': `${SEQUENCE_CONFIG.galleryUpload.loadingDotsCycleDurationMs}ms`,
+                    }}
+                    aria-hidden="true"
+                />
             </p>
         </section>
     );

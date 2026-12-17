@@ -64,7 +64,8 @@ export const SEQUENCE_CONFIG = {
         coverupCaptureProgress: 0,
     },
     galleryUpload: {
-        simulatedAcknowledgementDelayMs: 1200,
+        simulatedAcknowledgementDelayMs: 5000,
+        loadingDotsCycleDurationMs: 1200,
     },
 };
 
