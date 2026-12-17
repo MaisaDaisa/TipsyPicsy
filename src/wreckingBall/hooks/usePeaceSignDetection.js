@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { VISION_VERSION } from '../../constants/index.js';
 
 const HAND_LANDMARKER_MODEL_URL =
@@ -32,23 +32,18 @@ export function usePeaceSignDetection({
     onPeaceSign,
 }) {
     const onPeaceSignRef = useRef(onPeaceSign);
+    const handLandmarkerRef = useRef(null);
+    const handLandmarkerPromiseRef = useRef(null);
+    const mountedRef = useRef(false);
     const [error, setError] = useState('');
 
-    useEffect(() => {
-        onPeaceSignRef.current = onPeaceSign;
-    }, [onPeaceSign]);
+    const getHandLandmarker = useCallback(() => {
+        if (handLandmarkerRef.current) {
+            return Promise.resolve(handLandmarkerRef.current);
+        }
 
-    useEffect(() => {
-        if (!enabled) return undefined;
-
-        let active = true;
-        let animationFrame = 0;
-        let handLandmarker;
-
-        const beginDetection = async () => {
-            try {
-                if (!(await startCamera()) || !active) return;
-
+        if (!handLandmarkerPromiseRef.current) {
+            handLandmarkerPromiseRef.current = (async () => {
                 const { FilesetResolver, HandLandmarker } =
                     await import('@mediapipe/tasks-vision');
                 const vision = await FilesetResolver.forVisionTasks(
@@ -65,12 +60,50 @@ export function usePeaceSignDetection({
                         minTrackingConfidence: 0.5,
                     });
 
-                if (!active) {
+                if (!mountedRef.current) {
                     createdLandmarker.close();
-                    return;
+                    throw new Error('Gesture detection was stopped.');
                 }
 
-                handLandmarker = createdLandmarker;
+                handLandmarkerRef.current = createdLandmarker;
+                return createdLandmarker;
+            })().catch((recognitionError) => {
+                handLandmarkerPromiseRef.current = null;
+                throw recognitionError;
+            });
+        }
+
+        return handLandmarkerPromiseRef.current;
+    }, []);
+
+    useEffect(() => {
+        onPeaceSignRef.current = onPeaceSign;
+    }, [onPeaceSign]);
+
+    useEffect(() => {
+        mountedRef.current = true;
+
+        return () => {
+            mountedRef.current = false;
+            handLandmarkerRef.current?.close();
+            handLandmarkerRef.current = null;
+            handLandmarkerPromiseRef.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!enabled) return undefined;
+
+        let active = true;
+        let animationFrame = 0;
+
+        const beginDetection = async () => {
+            try {
+                if (!(await startCamera()) || !active) return;
+
+                const handLandmarker = await getHandLandmarker();
+                if (!active) return;
+
                 let lastVideoTime = -1;
                 let lastDetectionAt = 0;
                 let peaceSignStartedAt = 0;
@@ -135,9 +168,8 @@ export function usePeaceSignDetection({
         return () => {
             active = false;
             cancelAnimationFrame(animationFrame);
-            handLandmarker?.close();
         };
-    }, [enabled, startCamera, videoRef]);
+    }, [enabled, getHandLandmarker, startCamera, videoRef]);
 
     return { error };
 }

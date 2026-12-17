@@ -6,6 +6,7 @@ import { BreathalyzerScreen } from './BreathalyzerScreen.jsx';
 import { PhotoUploadStatus } from './PhotoUploadStatus.jsx';
 import { CanvasSessionStage } from './CanvasSessionStage.jsx';
 import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
+import { usePeaceSignDetection } from './hooks/usePeaceSignDetection.js';
 
 export function CameraStage({
     canvasRef,
@@ -24,6 +25,16 @@ export function CameraStage({
     const galleryQr = useGalleryQr();
     const { index: stageIndex, choose } = useStageContext();
     const clearGalleryQr = galleryQr.clear;
+    const onPeaceSign = useCallback(
+        () => choose(CAMERA_STAGE.BREATHALYZER),
+        [choose],
+    );
+    const { error: gestureError } = usePeaceSignDetection({
+        enabled: assetsReady && stageIndex === CAMERA_STAGE.LANDING,
+        videoRef,
+        startCamera,
+        onPeaceSign,
+    });
 
     const startSequence = async () => {
         galleryQr.clear();
@@ -89,7 +100,7 @@ export function CameraStage({
     const stageDefinitions = [
         {
             component: LandingScreen,
-            props: { cameraError, assetsReady, videoRef, startCamera },
+            props: { cameraError, gestureError },
         },
         {
             component: BreathalyzerScreen,

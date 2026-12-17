@@ -1,21 +1,4 @@
-import { useCallback } from 'react';
-import { usePeaceSignDetection } from './hooks/usePeaceSignDetection.js';
-import { useStageContext } from './StageContext.jsx';
-
-export function LandingScreen({
-    cameraError,
-    assetsReady,
-    videoRef,
-    startCamera,
-}) {
-    const { next } = useStageContext();
-    const onPeaceSign = useCallback(() => next(), [next]);
-    const { error: gestureError } = usePeaceSignDetection({
-        enabled: assetsReady,
-        videoRef,
-        startCamera,
-        onPeaceSign,
-    });
+export function LandingScreen({ cameraError, gestureError }) {
     const error = cameraError || gestureError;
 
     return (
