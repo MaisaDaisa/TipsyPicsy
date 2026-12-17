@@ -21,7 +21,7 @@ function ResultActions({ onRestart, onSave, isSaving }) {
             <div className="pointer-events-none absolute inset-0 border border-brand-yellow" />
             <div className="absolute inset-x-5 bottom-5 flex items-center justify-between sm:inset-x-8 sm:bottom-8">
                 <button
-                    className={resultActionClass}
+                    className={`${resultActionClass} animate-result-restart-enter motion-reduce:animate-none`}
                     onClick={onRestart}
                     aria-label="Restart session"
                     title="Restart session"
@@ -33,7 +33,7 @@ function ResultActions({ onRestart, onSave, isSaving }) {
                     />
                 </button>
                 <button
-                    className={resultActionClass}
+                    className={`${resultActionClass} animate-result-save-enter motion-reduce:animate-none`}
                     onClick={onSave}
                     disabled={isSaving}
                     aria-label="Save photos"
@@ -57,6 +57,7 @@ const stageOverlays = {
 
 export function CanvasSessionStage({
     canvasRef,
+    pairUrl,
     sessionComplete,
     isSaving,
     onRestart,
@@ -78,10 +79,21 @@ export function CanvasSessionStage({
         >
             <canvas
                 ref={canvasRef}
-                className={`absolute inset-0 block h-full w-full ${stageIndex === CAMERA_STAGE.RESULT ? 'animate-result-preview-enter' : ''}`}
+                className={
+                    stageIndex === CAMERA_STAGE.RESULT
+                        ? 'hidden'
+                        : 'absolute inset-0 block h-full w-full'
+                }
                 width="1200"
                 height="800"
             />
+            {stageIndex === CAMERA_STAGE.RESULT && pairUrl && (
+                <img
+                    className="animate-result-preview-enter absolute top-0 left-[31.25%] h-full w-[37.5%] object-fill motion-reduce:animate-none"
+                    src={pairUrl}
+                    alt="Captured photo pair"
+                />
+            )}
             <StageOverlay
                 onRestart={onRestart}
                 onSave={onSave}

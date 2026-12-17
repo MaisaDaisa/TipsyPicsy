@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { TOTAL_SEQUENCE_DURATION } from '../../constants/index.js';
 import { useCamera } from './useCamera.js';
 import { useCanvasSequence } from './useCanvasSequence.js';
 import { useFaceTracking } from './useFaceTracking.js';
@@ -17,9 +18,17 @@ export function useWreckingBallSession() {
     const assets = useMotionAssets();
     const photos = usePhotoPair(camera.videoRef);
     const { startCamera, videoRef } = camera;
-    const { captureAt, pairRef, pairUrl, photoPreview, reset } = photos;
+    const { captureAt, pairUrl, photoPreview, reset } = photos;
     const targetRef = useFaceTracking(videoRef, camera.started, clockRef);
-    const completeSequence = useCallback(() => setSessionComplete(true), []);
+
+    useEffect(() => {
+        if (!sessionStarted || !pairUrl) return;
+
+        clockRef.current.active = false;
+        clockRef.current.time = TOTAL_SEQUENCE_DURATION;
+        setSessionComplete(true);
+        setSessionStarted(false);
+    }, [pairUrl, sessionStarted]);
 
     useCanvasSequence({
         active: sessionStarted,
@@ -29,11 +38,9 @@ export function useWreckingBallSession() {
         assetsRef: assets.assetsRef,
         targetRef,
         impactTargetRef,
-        pairRef,
         clockRef,
         breathalyzerValueRef,
         onTime: captureAt,
-        onComplete: completeSequence,
     });
 
     const startSequence = useCallback(async () => {

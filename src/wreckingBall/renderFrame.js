@@ -1,9 +1,9 @@
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../constants/index.js';
 import { getPalette } from '../constants/palette.js';
+import { drawCameraFrame } from './drawing.js';
 import { drawBlowSequence } from './sequences/blow.js';
 import { drawCountdownSequence } from './sequences/countdown.js';
 import { drawImpactSequence } from './sequences/impact.js';
-import { drawPhotoPairSequence } from './sequences/photoPair.js';
 import { drawPortraitSequence } from './sequences/portrait.js';
 import { drawPoseLabelSequence } from './sequences/poseLabel.js';
 import { drawSwingSequence } from './sequences/swing.js';
@@ -14,7 +14,6 @@ export function renderWreckingBallFrame({
     assets,
     timeline,
     target,
-    photoPair,
     breathalyzerValue = 0,
 }) {
     const context = canvas?.getContext('2d');
@@ -68,6 +67,12 @@ export function renderWreckingBallFrame({
             breathalyzerValue,
         );
     } else {
-        drawPhotoPairSequence(context, photoPair);
+        drawCameraFrame(
+            context,
+            video,
+            breathalyzerValue,
+            timeline.totalElapsed ?? timeline.elapsed,
+            0,
+        );
     }
 }

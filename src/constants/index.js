@@ -18,7 +18,6 @@ export const PHOTO_PAIR_LAYOUT = {
         [60, 265, 960, 640],
         [60, 1020, 960, 640],
     ],
-    preview: { x: 375, y: 0, width: 450, height: 800 },
 };
 export const FACE_DETECTION_CONFIDENCE = 0.5;
 export const FACE_ANCHOR_VERTICAL_RATIO = 0.42;

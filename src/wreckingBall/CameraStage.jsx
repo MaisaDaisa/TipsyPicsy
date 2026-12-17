@@ -119,6 +119,7 @@ export function CameraStage({
             component: CanvasSessionStage,
             props: {
                 canvasRef,
+                pairUrl,
                 sessionComplete,
                 isSaving: galleryQr.isGenerating,
                 onRestart: returnToLanding,

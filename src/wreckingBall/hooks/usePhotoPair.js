@@ -45,7 +45,6 @@ function loadImage(source) {
 }
 
 export function usePhotoPair(videoRef) {
-    const pairRef = useRef(null);
     const photosRef = useRef({ breakdown: '', coverup: '' });
     const capturedRef = useRef({ breakdown: false, coverup: false });
     const [pairUrl, setPairUrl] = useState('');
@@ -94,7 +93,6 @@ export function usePhotoPair(videoRef) {
             PHOTO_PAIR_LAYOUT.width,
             PHOTO_PAIR_LAYOUT.height,
         );
-        pairRef.current = canvas;
         setPairUrl(canvas.toDataURL('image/jpeg', PHOTO_CAPTURE_QUALITY));
     }, []);
 
@@ -125,10 +123,9 @@ export function usePhotoPair(videoRef) {
     const reset = useCallback(() => {
         capturedRef.current = { breakdown: false, coverup: false };
         photosRef.current = { breakdown: '', coverup: '' };
-        pairRef.current = null;
         setPairUrl('');
         setPhotoPreview(null);
     }, []);
 
-    return { pairRef, pairUrl, photoPreview, captureAt, reset };
+    return { pairUrl, photoPreview, captureAt, reset };
 }

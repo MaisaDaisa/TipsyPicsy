@@ -13,7 +13,7 @@ export const SEQUENCE_CONFIG = {
     },
     swing: {
         duration: 4,
-        turnCueDuration: 1.5,
+        turnCueDuration: 0.8,
         turningPointProgress: 0.79,
         entryProgress: 0.64 / 4,
         trailStepProgress: 0.013 / 4,
