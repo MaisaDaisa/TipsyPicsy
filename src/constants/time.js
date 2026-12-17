@@ -1,4 +1,7 @@
 export const SEQUENCE_CONFIG = {
+    inactivity: {
+        durationMs: 30_000,
+    },
     idle: {
         duration: null,
         holdUntilUserStart: true,

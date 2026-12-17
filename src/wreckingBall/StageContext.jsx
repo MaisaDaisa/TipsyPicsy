@@ -5,6 +5,7 @@ import {
     useMemo,
     useState,
 } from 'react';
+import { useInactivityTimer } from './InactivityTimerContext.jsx';
 
 export const CAMERA_STAGES = Object.freeze([
     'landing',
@@ -28,6 +29,7 @@ const StageContext = createContext(null);
 
 export function StageProvider({ children, stages = CAMERA_STAGES }) {
     const [index, setIndex] = useState(CAMERA_STAGE.LANDING);
+    const { restartTimer } = useInactivityTimer();
 
     const choose = useCallback(
         (stageIndex) => {
@@ -37,23 +39,33 @@ export function StageProvider({ children, stages = CAMERA_STAGES }) {
                 stageIndex < stages.length
             ) {
                 setIndex(stageIndex);
+                restartTimer();
             }
         },
-        [stages.length],
+        [restartTimer, stages.length],
     );
 
     const next = useCallback(() => {
         setIndex((currentIndex) =>
             Math.min(currentIndex + 1, stages.length - 1),
         );
-    }, [stages.length]);
+        restartTimer();
+    }, [restartTimer, stages.length]);
 
     const previous = useCallback(() => {
         setIndex((currentIndex) => Math.max(currentIndex - 1, 0));
-    }, []);
+        restartTimer();
+    }, [restartTimer]);
 
     const value = useMemo(
-        () => ({ stages, index, stage: stages[index], choose, next, previous }),
+        () => ({
+            stages,
+            index,
+            stage: stages[index],
+            choose,
+            next,
+            previous,
+        }),
         [stages, index, choose, next, previous],
     );
 

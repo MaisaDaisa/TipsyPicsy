@@ -7,6 +7,8 @@ import { PhotoUploadStatus } from './PhotoUploadStatus.jsx';
 import { CanvasSessionStage } from './CanvasSessionStage.jsx';
 import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
 import { usePeaceSignDetection } from './hooks/usePeaceSignDetection.js';
+import { SEQUENCE_CONFIG } from '../constants/index.js';
+import { useInactivityTimer } from './InactivityTimerContext.jsx';
 
 export function CameraStage({
     canvasRef,
@@ -24,6 +26,7 @@ export function CameraStage({
 }) {
     const galleryQr = useGalleryQr();
     const { index: stageIndex, choose } = useStageContext();
+    const { restartCounter } = useInactivityTimer();
     const clearGalleryQr = galleryQr.clear;
     const onPeaceSign = useCallback(
         () => choose(CAMERA_STAGE.BREATHALYZER),
@@ -43,19 +46,18 @@ export function CameraStage({
             'Temporary breathalyzer input: enter a value from 0 to 100.',
             String(breathalyzerValueRef.current),
         );
-        if (input !== null) {
-            const value = Number(input.trim());
-            if (
-                input.trim() === '' ||
-                !Number.isFinite(value) ||
-                value < 0 ||
-                value > 100
-            ) {
-                window.alert('Enter a breathalyzer value from 0 to 100.');
-                return false;
-            }
-            breathalyzerValueRef.current = value;
+        if (input === null) return false;
+        const value = Number(input.trim());
+        if (
+            input.trim() === '' ||
+            !Number.isFinite(value) ||
+            value < 0 ||
+            value > 100
+        ) {
+            window.alert('Enter a breathalyzer value from 0 to 100.');
+            return false;
         }
+        breathalyzerValueRef.current = value;
 
         return onStart();
     };
@@ -78,7 +80,10 @@ export function CameraStage({
         let inactivityTimeout;
         const resetInactivityTimeout = () => {
             window.clearTimeout(inactivityTimeout);
-            inactivityTimeout = window.setTimeout(returnToLanding, 30_000);
+            inactivityTimeout = window.setTimeout(
+                returnToLanding,
+                SEQUENCE_CONFIG.inactivity.durationMs,
+            );
         };
 
         resetInactivityTimeout();
@@ -90,7 +95,7 @@ export function CameraStage({
             window.removeEventListener('pointerdown', resetInactivityTimeout);
             window.removeEventListener('keydown', resetInactivityTimeout);
         };
-    }, [returnToLanding, stageIndex]);
+    }, [restartCounter, returnToLanding, stageIndex]);
 
     const savePhotoPair = () => {
         choose(CAMERA_STAGE.PHOTO_UPLOAD);

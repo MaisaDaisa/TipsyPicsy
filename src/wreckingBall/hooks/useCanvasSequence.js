@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
     resolveSequenceTimeline,
     TOTAL_SEQUENCE_DURATION,
 } from '../../constants/index.js';
 import { renderWreckingBallFrame } from '../renderFrame.js';
+import { useInactivityTimer } from '../InactivityTimerContext.jsx';
 
 export function useCanvasSequence({
     active,
@@ -17,6 +18,9 @@ export function useCanvasSequence({
     breathalyzerValueRef,
     onTime,
 }) {
+    const lastSequenceRef = useRef(null);
+    const { restartTimer } = useInactivityTimer();
+
     useEffect(() => {
         if (!active || !ready) return undefined;
         let frameId = 0;
@@ -30,6 +34,13 @@ export function useCanvasSequence({
             }
 
             let timeline = resolveSequenceTimeline(seconds);
+            if (
+                timeline?.sequence &&
+                timeline.sequence !== lastSequenceRef.current
+            ) {
+                lastSequenceRef.current = timeline.sequence;
+                restartTimer();
+            }
             if (timeline?.sequence === 'impact' && !impactTargetRef.current) {
                 impactTargetRef.current = targetRef.current
                     ? { ...targetRef.current }
@@ -57,7 +68,10 @@ export function useCanvasSequence({
         };
 
         frameId = requestAnimationFrame(frame);
-        return () => cancelAnimationFrame(frameId);
+        return () => {
+            cancelAnimationFrame(frameId);
+            lastSequenceRef.current = null;
+        };
     }, [
         active,
         assetsRef,
@@ -67,6 +81,7 @@ export function useCanvasSequence({
         impactTargetRef,
         onTime,
         ready,
+        restartTimer,
         targetRef,
         videoRef,
     ]);
