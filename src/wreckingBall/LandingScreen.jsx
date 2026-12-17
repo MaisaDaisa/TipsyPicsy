@@ -11,12 +11,14 @@ export function LandingScreen({ cameraError, gestureError }) {
                 src="/art/redberry.svg"
                 alt="Redberry"
             />
-            <img
-                className="absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2 animate-ball-enter object-contain motion-reduce:animate-none"
-                src="/art/ball.png"
-                alt=""
-                aria-hidden="true"
-            />
+            <div className="absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2 animate-ball-enter motion-reduce:animate-none">
+                <img
+                    className="h-full w-full animate-ball-swing object-contain motion-reduce:animate-none"
+                    src="/art/ball.png"
+                    alt=""
+                    aria-hidden="true"
+                />
+            </div>
             <div className="absolute bottom-[21%] left-1/2 flex w-[80%] -translate-x-1/2 -rotate-3 animate-cue-enter items-center justify-center gap-[2%] bg-brand-yellow px-[2%] py-[1.2%] text-center font-display text-[clamp(18px,3.8vw,56px)] leading-none whitespace-nowrap text-ink motion-reduce:animate-none">
                 <img
                     className="block h-[1.05em] w-[0.9em] shrink-0"
