@@ -6,11 +6,24 @@ import { RotateCcw, Save } from 'lucide-react';
 
 const resultActionClass = 'group grid size-14 place-items-center rounded-full border-2 border-brand-yellow bg-ink/90 text-brand-yellow shadow-lg transition hover:scale-105 hover:bg-brand-yellow hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow disabled:cursor-wait disabled:opacity-70 sm:size-16';
 
-export function CameraStage({ canvasRef, videoRef, assetsRef, assetsReady, cameraError, pairUrl, photoPreview, sessionStarted, sessionComplete, onStart, onRestart }) {
+export function CameraStage({ canvasRef, videoRef, assetsRef, breathalyzerValueRef, assetsReady, cameraError, pairUrl, photoPreview, sessionStarted, sessionComplete, onStart, onRestart }) {
   const galleryQr = useGalleryQr();
 
   const startSequence = () => {
     galleryQr.clear();
+    // TODO: Remove this temporary browser prompt when the breathalyzer sensor is connected.
+    const input = window.prompt(
+      'Temporary breathalyzer input: enter a value from 0 to 100.',
+      String(breathalyzerValueRef.current),
+    );
+    if (input !== null) {
+      const value = Number(input.trim());
+      if (input.trim() === '' || !Number.isFinite(value) || value < 0 || value > 100) {
+        window.alert('Enter a breathalyzer value from 0 to 100.');
+        return;
+      }
+      breathalyzerValueRef.current = value;
+    }
     onStart();
   };
 

@@ -12,11 +12,11 @@ export function PhotoUploadStatus({ photos }) {
       <div className="mt-[clamp(20px,5vw,58px)] grid min-h-0 grid-cols-2 gap-[clamp(12px,2vw,28px)]">
         <figure className="m-0 min-w-0">
           <img className="block aspect-[3/2] w-full object-cover" src={photos?.breakdown} alt="Breakdown photo" />
-          <figcaption className="relative z-10 -mt-8 ml-2 inline-block -rotate-3 bg-brand-yellow px-2 py-1 text-[clamp(10px,2vw,24px)] font-black tracking-tight text-ink sm:-mt-11 sm:px-4 sm:py-2">THE BREAKDOWN</figcaption>
+          <figcaption className="font-display relative z-10 -mt-8 ml-2 inline-block -rotate-3 bg-brand-yellow px-2 py-1 text-[clamp(10px,2vw,24px)] font-black tracking-tight text-ink sm:-mt-11 sm:px-4 sm:py-2">THE BREAKDOWN</figcaption>
         </figure>
         <figure className="m-0 min-w-0">
           <img className="block aspect-[3/2] w-full object-cover" src={photos?.coverup} alt="Cover-up photo" />
-          <figcaption className="relative z-10 -mt-8 ml-2 inline-block rotate-3 bg-brand-yellow px-2 py-1 text-[clamp(10px,2vw,24px)] font-black tracking-tight text-ink sm:-mt-11 sm:px-4 sm:py-2">THE COVER-UP</figcaption>
+          <figcaption className="font-display relative z-10 -mt-8 ml-2 inline-block rotate-3 bg-brand-yellow px-2 py-1 text-[clamp(10px,2vw,24px)] font-black tracking-tight text-ink sm:-mt-11 sm:px-4 sm:py-2">THE COVER-UP</figcaption>
         </figure>
       </div>
       <p className="mb-[3.5%] mt-auto text-center text-[clamp(16px,2.7vw,34px)] font-extrabold">Getting your photos ready...</p>

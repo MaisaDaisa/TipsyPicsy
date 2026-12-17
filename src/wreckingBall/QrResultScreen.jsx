@@ -8,7 +8,7 @@ export function QrResultScreen({ qrCode, onDone }) {
         <Button className="text-[clamp(13px,1.8vw,20px)]" onClick={onDone}>Done</Button>
       </header>
       <h1 className="my-[clamp(16px,3vw,36px)] rotate-[-3deg] text-center leading-[1.08]">
-        <span className="inline-block bg-brand-yellow px-3 pb-[7px] pt-1 text-[clamp(18px,4.6vw,56px)] font-black tracking-[-0.035em] text-ink">SCAN FOR THE EVIDENCE</span>
+        <span className="font-display inline-block bg-brand-yellow px-3 pb-[7px] pt-1 text-[clamp(18px,4.6vw,56px)] font-black tracking-[-0.035em] text-ink">SCAN FOR THE EVIDENCE</span>
       </h1>
       <img className="block aspect-square w-[clamp(150px,26vw,320px)] bg-white" src={qrCode} alt="Scan to open the photo session" />
       <p className="mb-[3.5%] mt-auto text-center text-[clamp(16px,2.7vw,34px)] font-extrabold">Both photos. All the damage.</p>
