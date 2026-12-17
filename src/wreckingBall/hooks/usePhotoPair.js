@@ -1,9 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
-import { drawCrackOverlay } from '../drawing.js';
 
 const BREAKDOWN_CAPTURE_TIME = 7;
 
-function capturePhoto(video, impactPoint, cracksImage) {
+function capturePhoto(video) {
   if (!video || video.readyState < 2 || !video.videoWidth) return '';
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
@@ -18,7 +17,6 @@ function capturePhoto(video, impactPoint, cracksImage) {
   context.scale(-1, 1);
   context.drawImage(video, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
   context.restore();
-  drawCrackOverlay(context, cracksImage, impactPoint);
   return canvas.toDataURL('image/jpeg', 0.94);
 }
 
@@ -65,10 +63,10 @@ export function usePhotoPair(videoRef) {
     setPairUrl(canvas.toDataURL('image/jpeg', 0.94));
   }, []);
 
-  const captureAt = useCallback((seconds, impactPoint, cracksImage) => {
+  const captureAt = useCallback((seconds) => {
     if (seconds >= BREAKDOWN_CAPTURE_TIME && !capturedRef.current.breakdown) {
       capturedRef.current.breakdown = true;
-      photosRef.current.breakdown = capturePhoto(videoRef.current, impactPoint, cracksImage);
+      photosRef.current.breakdown = capturePhoto(videoRef.current);
     }
     if (seconds >= 16 && !capturedRef.current.coverup) {
       capturedRef.current.coverup = true;
@@ -84,13 +82,5 @@ export function usePhotoPair(videoRef) {
     setPairUrl('');
   }, []);
 
-  const downloadPair = useCallback(() => {
-    if (!pairUrl) return;
-    const link = document.createElement('a');
-    link.href = pairUrl;
-    link.download = 'wrecking-ball-photo-pair.jpg';
-    link.click();
-  }, [pairUrl]);
-
-  return { pairRef, pairUrl, captureAt, reset, downloadPair };
+  return { pairRef, pairUrl, captureAt, reset };
 }

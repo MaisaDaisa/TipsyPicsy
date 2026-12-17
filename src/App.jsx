@@ -11,8 +11,9 @@ export default function App() {
       assetsReady={session.assetsReady}
       cameraError={session.cameraError}
       pairUrl={session.pairUrl}
+      sessionComplete={session.sessionComplete}
       onStart={session.startSequence}
-      onSavePair={session.downloadPair}
+      onRestart={session.restartSession}
     />
   );
 }

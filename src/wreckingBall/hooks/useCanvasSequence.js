@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { SEQUENCE_LENGTH } from '../constants.js';
 import { renderWreckingBallFrame } from '../renderFrame.js';
 
-export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targetRef, impactTargetRef, pairRef, clockRef, onTime }) {
+export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targetRef, impactTargetRef, pairRef, clockRef, onTime, onComplete }) {
   useEffect(() => {
     if (!ready) return undefined;
     let frameId = 0;
@@ -21,6 +21,7 @@ export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targe
           clock.active = false;
           clock.time = SEQUENCE_LENGTH;
           seconds = SEQUENCE_LENGTH;
+          onComplete();
         }
       }
 
@@ -37,5 +38,5 @@ export function useCanvasSequence({ ready, canvasRef, videoRef, assetsRef, targe
 
     frameId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(frameId);
-  }, [assetsRef, canvasRef, clockRef, impactTargetRef, onTime, pairRef, ready, targetRef, videoRef]);
+  }, [assetsRef, canvasRef, clockRef, impactTargetRef, onComplete, onTime, pairRef, ready, targetRef, videoRef]);
 }

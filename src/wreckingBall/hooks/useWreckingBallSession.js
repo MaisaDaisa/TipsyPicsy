@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useCamera } from './useCamera.js';
 import { useCanvasSequence } from './useCanvasSequence.js';
 import { useFaceTracking } from './useFaceTracking.js';
@@ -9,13 +9,13 @@ export function useWreckingBallSession() {
   const canvasRef = useRef(null);
   const clockRef = useRef({ active: false, startedAt: 0, time: -1 });
   const impactTargetRef = useRef(null);
+  const [sessionComplete, setSessionComplete] = useState(false);
   const camera = useCamera();
   const assets = useMotionAssets();
   const photos = usePhotoPair(camera.videoRef);
   const targetRef = useFaceTracking(camera.videoRef, camera.started, clockRef);
-  const captureAt = useCallback((seconds) => {
-    photos.captureAt(seconds, impactTargetRef.current, assets.assetsRef.current.cracks);
-  }, [assets.assetsRef, photos.captureAt]);
+  const captureAt = useCallback((seconds) => photos.captureAt(seconds), [photos.captureAt]);
+  const completeSequence = useCallback(() => setSessionComplete(true), []);
 
   useCanvasSequence({
     ready: assets.ready,
@@ -27,6 +27,7 @@ export function useWreckingBallSession() {
     pairRef: photos.pairRef,
     clockRef,
     onTime: captureAt,
+    onComplete: completeSequence,
   });
 
   const startSequence = useCallback(async () => {
@@ -35,8 +36,17 @@ export function useWreckingBallSession() {
     photos.reset();
     targetRef.current = null;
     impactTargetRef.current = null;
+    setSessionComplete(false);
     clockRef.current = { active: true, startedAt: performance.now(), time: 0 };
   }, [assets.ready, camera.startCamera, photos.reset, targetRef]);
+
+  const restartSession = useCallback(() => {
+    photos.reset();
+    targetRef.current = null;
+    impactTargetRef.current = null;
+    clockRef.current = { active: false, startedAt: 0, time: -1 };
+    setSessionComplete(false);
+  }, [photos.reset, targetRef]);
 
   return {
     canvasRef,
@@ -44,7 +54,8 @@ export function useWreckingBallSession() {
     cameraError: camera.error,
     assetsReady: assets.ready,
     pairUrl: photos.pairUrl,
+    sessionComplete,
     startSequence,
-    downloadPair: photos.downloadPair,
+    restartSession,
   };
 }
