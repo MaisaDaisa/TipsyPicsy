@@ -1,5 +1,10 @@
+import { motion } from 'motion/react';
+import { SEQUENCE_CONFIG } from '../constants/index.js';
+
 export function LandingScreen({ cameraError, gestureError }) {
     const error = cameraError || gestureError;
+    const ballTiming = SEQUENCE_CONFIG.transitions.landingBall;
+    const cueTiming = SEQUENCE_CONFIG.transitions.landingCue;
 
     return (
         <section
@@ -11,15 +16,40 @@ export function LandingScreen({ cameraError, gestureError }) {
                 src="/art/redberry.svg"
                 alt="Redberry"
             />
-            <div className="animate-ball-enter absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2 motion-reduce:animate-none">
-                <img
-                    className="animate-ball-swing h-full w-full object-contain motion-reduce:animate-none"
+            <motion.div
+                className="absolute top-0 left-1/2 h-[56%] w-[28%] -translate-x-1/2"
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                    duration: ballTiming.enterDuration,
+                    ease: [0.2, 0.8, 0.2, 1],
+                }}
+            >
+                <motion.img
+                    className="h-full w-full origin-[50%_5%] object-contain"
                     src="/art/ball.png"
                     alt=""
                     aria-hidden="true"
+                    initial={{ rotate: 0 }}
+                    animate={{ rotate: [-7, 7, -7] }}
+                    transition={{
+                        duration: ballTiming.swingDuration,
+                        ease: 'easeInOut',
+                        delay: ballTiming.swingDelay,
+                        repeat: Infinity,
+                    }}
                 />
-            </div>
-            <div className="animate-cue-enter absolute bottom-[21%] left-1/2 flex w-[80%] -translate-x-1/2 -rotate-3 items-center justify-center gap-[2%] bg-brand-yellow px-[2%] py-[1.2%] text-center font-display text-[clamp(18px,3.8vw,56px)] leading-none whitespace-nowrap text-ink motion-reduce:animate-none">
+            </motion.div>
+            <motion.div
+                className="absolute bottom-[21%] left-1/2 flex w-[80%] -translate-x-1/2 -rotate-3 items-center justify-center gap-[2%] bg-brand-yellow px-[2%] py-[1.2%] text-center font-display text-[clamp(18px,3.8vw,56px)] leading-none whitespace-nowrap text-ink"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                    duration: cueTiming.duration,
+                    delay: cueTiming.delay,
+                    ease: [0.2, 0.8, 0.2, 1],
+                }}
+            >
                 <img
                     className="block h-[1.05em] w-[0.9em] shrink-0"
                     src="/art/peace-sign.svg"
@@ -27,7 +57,7 @@ export function LandingScreen({ cameraError, gestureError }) {
                     aria-hidden="true"
                 />
                 <span>SHOW A PEACE SIGN</span>
-            </div>
+            </motion.div>
             <p className="sr-only">
                 Hold up a peace sign to start the breathalyzer test.
             </p>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { QrResultScreen } from './QrResultScreen.jsx';
 import { useGalleryQr } from './hooks/useGalleryQr.js';
 import { LandingScreen } from './LandingScreen.jsx';
@@ -21,6 +22,8 @@ export function CameraStage({
     pairUrl,
     photoPreview,
     sessionComplete,
+    sequenceTransitionFrame,
+    clearSequenceTransition,
     onStart,
     onRestart,
 }) {
@@ -118,11 +121,18 @@ export function CameraStage({
         },
         {
             component: CanvasSessionStage,
-            props: { canvasRef, sessionComplete },
+            props: {
+                stageIndex: CAMERA_STAGE.SESSION,
+                canvasRef,
+                sessionComplete,
+                sequenceTransitionFrame,
+                onSequenceTransitionComplete: clearSequenceTransition,
+            },
         },
         {
             component: CanvasSessionStage,
             props: {
+                stageIndex: CAMERA_STAGE.RESULT,
                 canvasRef,
                 pairUrl,
                 sessionComplete,
@@ -151,6 +161,7 @@ export function CameraStage({
         stageDefinitions[stageIndex];
     const stageKey =
         stageIndex === CAMERA_STAGE.RESULT ? CAMERA_STAGE.SESSION : stageIndex;
+    const stageTransition = SEQUENCE_CONFIG.transitions.stage;
 
     return (
         <main className="grid w-full justify-items-center gap-2.5">
@@ -160,12 +171,29 @@ export function CameraStage({
                 playsInline
                 muted
             />
-            <div
-                key={stageKey}
-                className={`${stageIndex === CAMERA_STAGE.RESULT ? '' : 'animate-stage-enter'} flex w-full justify-center motion-reduce:animate-none`}
-            >
-                <CurrentStage {...currentStageProps} />
-            </div>
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={stageKey}
+                    className="flex w-full justify-center"
+                    initial={{
+                        opacity: 0,
+                        y: stageTransition.enterOffset,
+                        filter: 'blur(6px)',
+                    }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{
+                        opacity: 0,
+                        y: stageTransition.exitOffset,
+                        filter: 'blur(4px)',
+                    }}
+                    transition={{
+                        duration: stageTransition.duration,
+                        ease: stageTransition.ease,
+                    }}
+                >
+                    <CurrentStage {...currentStageProps} />
+                </motion.div>
+            </AnimatePresence>
             {galleryQr.error && (
                 <p
                     className="m-0 max-w-150 text-center text-sm text-brand-yellow"

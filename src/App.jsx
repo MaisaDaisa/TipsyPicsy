@@ -18,6 +18,8 @@ export default function App() {
                 pairUrl={session.pairUrl}
                 photoPreview={session.photoPreview}
                 sessionComplete={session.sessionComplete}
+                sequenceTransitionFrame={session.sequenceTransitionFrame}
+                clearSequenceTransition={session.clearSequenceTransition}
                 onStart={session.startSequence}
                 onRestart={session.restartSession}
             />

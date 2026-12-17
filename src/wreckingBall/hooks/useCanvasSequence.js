@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
     resolveSequenceTimeline,
     TOTAL_SEQUENCE_DURATION,
@@ -19,6 +19,9 @@ export function useCanvasSequence({
     onTime,
 }) {
     const lastSequenceRef = useRef(null);
+    const transitionFrameIdRef = useRef(0);
+    const [sequenceTransitionFrame, setSequenceTransitionFrame] =
+        useState(null);
     const { restartTimer } = useInactivityTimer();
 
     useEffect(() => {
@@ -38,8 +41,24 @@ export function useCanvasSequence({
                 timeline?.sequence &&
                 timeline.sequence !== lastSequenceRef.current
             ) {
+                const previousSequence = lastSequenceRef.current;
                 lastSequenceRef.current = timeline.sequence;
                 restartTimer();
+
+                if (previousSequence && canvasRef.current) {
+                    try {
+                        setSequenceTransitionFrame({
+                            id: transitionFrameIdRef.current + 1,
+                            src: canvasRef.current.toDataURL(
+                                'image/jpeg',
+                                0.86,
+                            ),
+                        });
+                        transitionFrameIdRef.current += 1;
+                    } catch {
+                        setSequenceTransitionFrame(null);
+                    }
+                }
             }
             if (timeline?.sequence === 'impact' && !impactTargetRef.current) {
                 impactTargetRef.current = targetRef.current
@@ -85,4 +104,14 @@ export function useCanvasSequence({
         targetRef,
         videoRef,
     ]);
+
+    const clearSequenceTransition = useCallback((transitionId) => {
+        setSequenceTransitionFrame((currentFrame) =>
+            transitionId === undefined || currentFrame?.id === transitionId
+                ? null
+                : currentFrame,
+        );
+    }, []);
+
+    return { sequenceTransitionFrame, clearSequenceTransition };
 }

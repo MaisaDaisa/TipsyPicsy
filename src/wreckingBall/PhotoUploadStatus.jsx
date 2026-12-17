@@ -1,6 +1,44 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { SEQUENCE_CONFIG } from '../constants/index.js';
 import { CAMERA_STAGE, useStageContext } from './StageContext.jsx';
+
+function LoadingDots() {
+    const [visibleDotCount, setVisibleDotCount] = useState(1);
+    const stepDurationMs =
+        SEQUENCE_CONFIG.galleryUpload.loadingDotsCycleDurationMs / 3;
+    const { transitionDuration } = SEQUENCE_CONFIG.transitions.loadingDots;
+
+    useEffect(() => {
+        const intervalId = window.setInterval(() => {
+            setVisibleDotCount((dotCount) =>
+                dotCount === 3 ? 1 : dotCount + 1,
+            );
+        }, stepDurationMs);
+
+        return () => window.clearInterval(intervalId);
+    }, [stepDurationMs]);
+
+    return (
+        <span
+            className="inline-grid w-[1.75em] place-items-start text-left"
+            aria-hidden="true"
+        >
+            <AnimatePresence initial={false} mode="wait">
+                <motion.span
+                    key={visibleDotCount}
+                    className="col-start-1 row-start-1"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: transitionDuration }}
+                >
+                    {'.'.repeat(visibleDotCount)}
+                </motion.span>
+            </AnimatePresence>
+        </span>
+    );
+}
 
 export function PhotoUploadStatus({ photos, result, error }) {
     const { index, next, previous } = useStageContext();
@@ -55,13 +93,7 @@ export function PhotoUploadStatus({ photos, result, error }) {
             </div>
             <p className="mt-auto mb-[3.5%] text-center text-[clamp(16px,2.7vw,34px)] font-extrabold">
                 Getting your photos ready
-                <span
-                    className="loading-dots"
-                    style={{
-                        '--loading-dots-cycle-duration': `${SEQUENCE_CONFIG.galleryUpload.loadingDotsCycleDurationMs}ms`,
-                    }}
-                    aria-hidden="true"
-                />
+                <LoadingDots />
             </p>
         </section>
     );

@@ -2,6 +2,40 @@ export const SEQUENCE_CONFIG = {
     inactivity: {
         durationMs: 30_000,
     },
+    transitions: {
+        stage: {
+            duration: 0.34,
+            enterOffset: 18,
+            exitOffset: -12,
+            ease: [0.16, 1, 0.3, 1],
+        },
+        sequence: {
+            duration: 0.28,
+            ease: 'easeOut',
+        },
+        landingBall: {
+            enterDuration: 0.9,
+            swingDuration: 3.2,
+            swingDelay: 0.9,
+        },
+        landingCue: {
+            duration: 0.55,
+            delay: 0.18,
+        },
+        resultPreview: {
+            duration: 1.4,
+            delay: 0.75,
+        },
+        resultRestart: {
+            duration: 0.7,
+        },
+        resultSave: {
+            duration: 0.55,
+        },
+        loadingDots: {
+            transitionDuration: 0.12,
+        },
+    },
     idle: {
         duration: null,
         holdUntilUserStart: true,
