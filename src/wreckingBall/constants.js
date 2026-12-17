@@ -1,7 +1,6 @@
 export const CANVAS_WIDTH = 1200;
 export const CANVAS_HEIGHT = 800;
 export const SEQUENCE_LENGTH = 22.3;
-export const CAMERA_ASSET_PATH = '/wrecking-ball/reference/';
 export const VISION_VERSION = '1.4.0';
 export const FACE_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
 
@@ -12,8 +11,32 @@ export const ROAST_REVEAL_PROGRESS = [
 ];
 
 export const MOTION_ASSETS = {
-  prep: 'svg', idle: 'jpg', pose: 'svg', countdown3: 'svg', countdown2: 'svg', countdown1: 'svg', print: 'svg',
-  pop: 'svg', shell0: 'png', shell1: 'png', shell2: 'png', shell3: 'png', shell4: 'png', shell5: 'png', shell6: 'png',
-  flake: 'svg', discard: 'svg', ball: 'png', cracks: 'svg', turn: 'svg', eeny: 'svg', meeny: 'svg', miney: 'svg', you: 'svg',
-  roast1: 'svg', roast2: 'svg', roast3: 'svg', b4: 'svg',
+  prep: '/labels/prep.svg',
+  idle: '/photos/idle.jpg',
+  pose: '/labels/pose.svg',
+  countdown3: '/labels/3.svg',
+  countdown2: '/labels/2.svg',
+  countdown1: '/labels/1.svg',
+  print: '/labels/print.svg',
+  pop: '/effects/pop.svg',
+  shell0: '/effects/shell0.png',
+  shell1: '/effects/shell1.png',
+  shell2: '/effects/shell2.png',
+  shell3: '/effects/shell3.png',
+  shell4: '/effects/shell4.png',
+  shell5: '/effects/shell5.png',
+  shell6: '/effects/shell6.png',
+  flake: '/effects/flake.svg',
+  discard: '/labels/discard.svg',
+  ball: '/art/ball.png',
+  cracks: '/effects/cracks.svg',
+  turn: '/labels/turn.svg',
+  eeny: '/labels/eeny.svg',
+  meeny: '/labels/meeny.svg',
+  miney: '/labels/miney.svg',
+  you: '/labels/you.svg',
+  roast1: '/labels/roast1.svg',
+  roast2: '/labels/roast2.svg',
+  roast3: '/labels/roast3.svg',
+  b4: '/labels/b4.svg',
 };

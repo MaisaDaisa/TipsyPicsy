@@ -34,7 +34,7 @@ export function usePhotoPair(videoRef) {
   const composePair = useCallback(async () => {
     const { breakdown, coverup } = photosRef.current;
     if (!breakdown || !coverup) return;
-    const overlay = await loadImage('/wrecking-ball/frame/overlay.png');
+    const overlay = await loadImage('/frames/overlay.png');
     if (!overlay) return;
 
     const photos = await Promise.all([loadImage(breakdown), loadImage(coverup)]);
