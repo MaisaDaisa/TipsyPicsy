@@ -4,6 +4,7 @@ import { useCanvasSequence } from './useCanvasSequence.js';
 import { useFaceTracking } from './useFaceTracking.js';
 import { useMotionAssets } from './useMotionAssets.js';
 import { usePhotoPair } from './usePhotoPair.js';
+import { getSequenceStartTime } from '../../constants/index.js';
 
 export function useWreckingBallSession() {
   const canvasRef = useRef(null);
@@ -32,7 +33,7 @@ export function useWreckingBallSession() {
     onComplete: completeSequence,
   });
 
-  const startSequence = useCallback(async () => {
+  const startSequence = useCallback(async (sequenceToStart) => {
     if (clockRef.current.active || !assets.ready) return;
     if (!await camera.startCamera()) return;
     photos.reset();
@@ -40,7 +41,12 @@ export function useWreckingBallSession() {
     impactTargetRef.current = null;
     setSessionComplete(false);
     setSessionStarted(true);
-    clockRef.current = { active: true, startedAt: performance.now(), time: 0 };
+    const startAtSeconds = sequenceToStart ? getSequenceStartTime(sequenceToStart) ?? 0 : 0;
+    clockRef.current = {
+      active: true,
+      startedAt: performance.now() - startAtSeconds * 1000,
+      time: startAtSeconds,
+    };
   }, [assets.ready, camera.startCamera, photos.reset, targetRef]);
 
   const restartSession = useCallback(() => {

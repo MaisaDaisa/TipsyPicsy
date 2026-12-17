@@ -1,4 +1,4 @@
-export { SEQUENCE_CONFIG, TOTAL_SEQUENCE_DURATION, resolveSequenceTimeline } from './time.js';
+export { SEQUENCE_CONFIG, SEQUENCE_TEST_RANGES, TOTAL_SEQUENCE_DURATION, getSequenceStartTime, resolveSequenceTestValue, resolveSequenceTimeline } from './time.js';
 
 export const CANVAS_WIDTH = 1200;
 export const CANVAS_HEIGHT = 800;

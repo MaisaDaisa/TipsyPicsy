@@ -7,7 +7,7 @@ export const SEQUENCE_CONFIG = {
     flakeFallDurationMs: 580,
   },
   blow: {
-    duration: 3,
+    duration: 6,
     ballTravelProgress: 0.52 / 3,
     cueStartProgress: 0.45 / 3,
   },
@@ -72,6 +72,31 @@ export const TOTAL_SEQUENCE_DURATION = SEQUENCE_ORDER.reduce(
   (total, [, config]) => total + config.duration,
   0,
 );
+
+// TODO: Remove the development-only range map after sequence timing calibration.
+// Portrait and countdown split the requested 60-80 range.
+export const SEQUENCE_TEST_RANGES = [
+  { start: 0, end: 20, sequence: 'blow' },
+  { start: 20, end: 40, sequence: 'swing' },
+  { start: 40, end: 60, sequence: 'impact' },
+  { start: 60, end: 70, sequence: 'portrait' },
+  { start: 70, end: 80, sequence: 'countdown' },
+  { start: 80, end: 100, sequence: 'photoPair' },
+];
+
+export function resolveSequenceTestValue(value) {
+  if (!Number.isFinite(value) || value < 0 || value > 100) return null;
+  return SEQUENCE_TEST_RANGES.find(({ start, end }) => value >= start && (value < end || (value === 100 && end === 100))) ?? null;
+}
+
+export function getSequenceStartTime(sequence) {
+  let startTime = 0;
+  for (const [name, config] of SEQUENCE_ORDER) {
+    if (name === sequence) return startTime;
+    startTime += config.duration;
+  }
+  return null;
+}
 
 export function resolveSequenceTimeline(totalElapsed) {
   let elapsed = Math.max(0, Math.min(totalElapsed, TOTAL_SEQUENCE_DURATION));
