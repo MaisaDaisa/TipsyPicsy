@@ -29,7 +29,7 @@ export function CameraStage({
     const { index: stageIndex, choose } = useStageContext();
     const { restartCounter } = useInactivityTimer();
     const clearGalleryQr = galleryQr.clear;
-    const onPeaceSign = useCallback(
+    const startBreathalyzer = useCallback(
         () => choose(CAMERA_STAGE.BREATHALYZER),
         [choose],
     );
@@ -37,7 +37,7 @@ export function CameraStage({
         enabled: assetsReady && stageIndex === CAMERA_STAGE.LANDING,
         videoRef,
         startCamera,
-        onPeaceSign,
+        onPeaceSign: startBreathalyzer,
     });
 
     const startSequence = async () => {
@@ -106,7 +106,11 @@ export function CameraStage({
     const stageDefinitions = [
         {
             component: LandingScreen,
-            props: { cameraError, gestureError },
+            props: {
+                cameraError,
+                gestureError,
+                onStart: startBreathalyzer,
+            },
         },
         {
             component: BreathalyzerScreen,

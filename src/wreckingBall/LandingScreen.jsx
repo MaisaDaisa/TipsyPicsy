@@ -1,15 +1,27 @@
 import { motion } from 'motion/react';
 import { SEQUENCE_CONFIG } from '../constants/index.js';
 
-export function LandingScreen({ cameraError, gestureError }) {
+export function LandingScreen({ cameraError, gestureError, onStart }) {
     const error = cameraError || gestureError;
     const ballTiming = SEQUENCE_CONFIG.transitions.landingBall;
     const cueTiming = SEQUENCE_CONFIG.transitions.landingCue;
 
     return (
         <section
-            className="relative mx-auto aspect-[3/2] w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink text-brand-yellow max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
-            aria-label="Peace sign gesture start"
+            className="relative mx-auto aspect-3/2 w-[min(calc(100vw-24px),calc(150dvh-24px))] max-w-[1200px] overflow-hidden bg-ink text-brand-yellow max-[800px]:w-[min(calc(100vw-16px),calc(150dvh-16px))]"
+            role="button"
+            tabIndex={0}
+            aria-label="Start the breathalyzer test with a peace sign or by clicking"
+            onClick={onStart}
+            onKeyDown={(event) => {
+                if (
+                    !event.repeat &&
+                    (event.key === 'Enter' || event.key === ' ')
+                ) {
+                    event.preventDefault();
+                    onStart();
+                }
+            }}
         >
             <img
                 className="absolute top-[4%] left-[3.5%] z-10 block w-[12%]"
